@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=https://testingcf.jsdelivr.net/gh/StageDog/tavern_sync/dist/schema/character.zh.json
-# 复制到 works/<作品>/index.yaml。文件路径都相对于本文件，且不带扩展名。
+# 星辰工坊角色卡清单模板 — 复制到 works/<作品>/index.yaml。文件路径均相对于本文件，可省略扩展名。
+# 卡名: '' # 可选；不填时默认取作品目录名
 头像: 头像
 版本: 0.1.0
 作者: ''

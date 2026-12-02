@@ -1,5 +1,5 @@
 // 把已有角色卡（JSON 或 PNG）拆成工坊目录：index.yaml + 世界书 / 开场白 / 正则文件，用于「改造已有卡」。
-// 拆完用 tavern_sync bundle 打包，再用 scripts/diff_card.js 和原卡比对。
+// 拆完用 node scripts/pack_card.js <作品目录> 打包，再用 scripts/diff_card.js 和原卡比对。
 //
 // 用法: node scripts/unpack_card.js <原卡.json|.png> <作品目录>
 //   作品目录下已有 index.yaml 时拒绝执行，避免覆盖改到一半的作品。
@@ -58,12 +58,13 @@ function write(rel, content) {
 const noExt = rel => rel.replace(/\.txt$/, '').replace(/\\/g, '/');
 
 const Y = [];
-Y.push('# yaml-language-server: $schema=https://testingcf.jsdelivr.net/gh/StageDog/tavern_sync/dist/schema/character.zh.json');
-Y.push(`# 由 scripts/unpack_card.js 从 ${path.basename(src)} 拆出`);
+Y.push(`# 星辰工坊角色卡清单 — 由 scripts/unpack_card.js 从 ${path.basename(src)} 拆出`);
+if (d.name && d.name !== path.basename(outDir)) Y.push(`卡名: ${q(d.name)}`);
 Y.push('头像: 头像');
 Y.push(`版本: ${q(d.character_version)}`);
 Y.push(`作者: ${q(d.creator)}`);
 Y.push(`备注: ${q(d.creator_notes)}`);
+if (d.tags?.length) Y.push(`标签: [${d.tags.map(q).join(', ')}]`);
 Y.push('');
 
 // 开场白
@@ -75,10 +76,23 @@ greetings.forEach((g, i) => {
 });
 Y.push('');
 
-// 角色描述：只能写字符串
+// 角色描述与可选扩展设定字段
 Y.push(`角色描述: ${q(d.description)}`);
-for (const k of ['personality', 'scenario', 'mes_example', 'system_prompt', 'post_history_instructions']) {
-  if (d[k]) console.warn(`⚠ 原卡 ${k} 有内容（${d[k].length} 字），tavern_sync 不支持，未拆出`);
+const EXTRA_CHAR_FIELDS = [
+  ['personality', '性格'],
+  ['scenario', '场景'],
+  ['mes_example', '对话示例'],
+  ['system_prompt', '系统提示词'],
+  ['post_history_instructions', '历史后指令'],
+];
+for (const [k, cn] of EXTRA_CHAR_FIELDS) {
+  if (d[k]) Y.push(`${cn}: ${q(d[k])}`);
+}
+if (d.extensions?.depth_prompt?.prompt) {
+  Y.push('角色备注:');
+  Y.push(`  深度: ${d.extensions.depth_prompt.depth ?? 4}`);
+  Y.push(`  角色: ${q(d.extensions.depth_prompt.role || 'system')}`);
+  Y.push(`  内容: ${q(d.extensions.depth_prompt.prompt)}`);
 }
 Y.push('');
 
@@ -128,7 +142,12 @@ entries.forEach((e, i) => {
     Y.push('    特殊效果:');
     eff.forEach(([k, v]) => Y.push(`      ${k}: ${v}`));
   }
-  if (x.group) console.warn(`⚠ 第 ${i} 条「${e.comment}」有群组「${x.group}」，未拆出，请手动补`);
+  if (x.group) {
+    Y.push('    群组:');
+    Y.push(`      名称: ${q(x.group)}`);
+    if (x.group_override) Y.push('      覆盖: true');
+    if (x.group_weight != null && x.group_weight !== 100) Y.push(`      权重: ${x.group_weight}`);
+  }
   Y.push(`    文件: ${q(noExt(file))}`);
   Y.push('');
 });
@@ -161,13 +180,14 @@ if (regex.length) {
     Y.push(`        AI输出: ${pl.includes(2)}`);
     if (pl.includes(3)) Y.push('        快捷命令: true');
     if (pl.includes(5)) Y.push('        世界信息: true');
+    if (pl.includes(6)) Y.push('        推理: true');
     Y.push('      作用于:');
     Y.push(`        仅格式显示: ${!!r.markdownOnly}`);
     Y.push(`        仅格式提示词: ${!!r.promptOnly}`);
     if (r.runOnEdit) Y.push('      在编辑时运行: true');
     if (r.minDepth != null && r.minDepth !== '') Y.push(`      最小深度: ${r.minDepth}`);
     if (r.maxDepth != null && r.maxDepth !== '') Y.push(`      最大深度: ${r.maxDepth}`);
-    if (r.substituteRegex) console.warn(`⚠ 正则「${r.scriptName}」用了替换宏（substituteRegex=${r.substituteRegex}），tavern_sync 打包时会丢，请核对`);
+    if (r.substituteRegex) Y.push(`      替换宏: ${r.substituteRegex}`);
     Y.push('');
   });
 }
@@ -182,12 +202,22 @@ if (scripts.length) {
     Y.push('        类型: 脚本');
     Y.push(`        内容: ${q(s.content)}`);
     if (s.info) Y.push(`        介绍: ${q(s.info)}`);
+    if (s.button) {
+      Y.push('        按钮:');
+      Y.push(`          启用: ${s.button.enabled !== false}`);
+      if (s.button.buttons?.length) {
+        Y.push('          按钮列表:');
+        for (const button of s.button.buttons) {
+          Y.push(`            - 名称: ${q(button.name)}`);
+          Y.push(`              可见: ${button.visible !== false}`);
+        }
+      }
+    }
     Y.push('');
   });
 }
 const extra = Object.keys(ext).filter(k => !['regex_scripts', 'tavern_helper', 'world', 'talkativeness', 'fav', 'depth_prompt'].includes(k));
 if (extra.length) console.warn(`⚠ 扩展字段里还有 ${extra.join('、')}，未拆出`);
-if (ext.depth_prompt?.prompt) console.warn(`⚠ 原卡有角色备注（depth_prompt，${ext.depth_prompt.prompt.length} 字），tavern_sync 不支持，未拆出`);
 
 write('index.yaml', Y.join('\n').replace(/\n+$/, '\n'));
 
@@ -200,4 +230,4 @@ if (!fs.existsSync(avatar)) {
 
 console.log(`已拆出「${d.name}」→ ${outDir}`);
 console.log(`  开场白 ${greetings.length} 条、世界书 ${entries.length} 条、正则 ${regex.length} 条、脚本 ${scripts.length} 个`);
-console.log('  下一步：在 tools/tavern_sync.yaml 登记配置 → bundle → node scripts/diff_card.js <原卡> <新卡.png>');
+console.log(`  下一步：node scripts/pack_card.js ${outDir} → node scripts/diff_card.js <原卡> <新卡.png>`);

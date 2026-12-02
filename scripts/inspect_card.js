@@ -10,7 +10,7 @@ if (!file) {
 
 const buf = fs.readFileSync(file);
 if (buf.toString('ascii', 1, 4) !== 'PNG') {
-  console.error('不是 PNG 文件。若是 tavern_sync 输出，检查作品目录下是否有 头像.png');
+  console.error('不是 PNG 文件。请检查打包目标是否为 PNG（或确认作品目录下有 头像.png）');
   process.exit(1);
 }
 

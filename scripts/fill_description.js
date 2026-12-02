@@ -1,5 +1,4 @@
-// 把一位主角色的档案写入 index.yaml 的「角色描述」字段。
-// tavern_sync 的角色描述只接受直接写在 index.yaml 里的文字，不支持「文件:」引用，所以打包前用本脚本同步。
+// 把一位主角色的档案写入 index.yaml 的「角色描述」字段（也可在 index.yaml 中用「角色描述: { 文件: ... }」直接引用）。
 // 角色描述只放一位角色；多个主角色放世界书（见 prompts/10_捏人-主角色.md）。
 // 用法: node scripts/fill_description.js <作品目录> <档案文件>
 //   例: node scripts/fill_description.js works/某作品 角色/角色-甲.txt

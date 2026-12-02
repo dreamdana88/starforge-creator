@@ -1,6 +1,6 @@
 // 比对两张角色卡（JSON 或 PNG）在酒馆里真正起作用的字段，用于拆卡后回打包核对、改造前后对照。
 // 用法: node scripts/diff_card.js <旧卡> <新卡>
-// 世界书条目按「条目名」配对（同名的按出现顺序），正则按名称配对。
+// 世界书条目按「条目名」配对（同名的按出现顺序），正则和脚本按列表顺序比较。
 const fs = require('fs');
 
 function readCard(file) {
@@ -29,7 +29,7 @@ if (!fa || !fb) {
 }
 const A = readCard(fa).data, B = readCard(fb).data;
 const diffs = [];
-// 换行符（\r\n / \n）和文本末尾空白不影响酒馆效果，tavern_sync 打包时也会统一，比较前抹平
+// 换行符（\r\n / \n）和文本末尾空白不影响酒馆效果，pack_card.js 打包时也会统一，比较前抹平
 const norm = v => {
   if (typeof v === 'string') v = v.replace(/\r\n/g, '\n').replace(/\s+$/, '');
   return v === undefined || v === '' ? null : v;
@@ -53,7 +53,14 @@ const cmp = (where, a, b) => {
   diffs.push(`${where}\n    旧: ${show(a)}\n    新: ${show(b)}`);
 };
 
-for (const k of ['description', 'first_mes', 'personality', 'scenario', 'mes_example', 'creator', 'character_version', 'creator_notes']) cmp(k, A[k], B[k]);
+for (const k of ['name', 'description', 'first_mes', 'personality', 'scenario', 'mes_example', 'creator', 'character_version', 'creator_notes', 'system_prompt', 'post_history_instructions']) cmp(k, A[k], B[k]);
+cmp('标签', A.tags ?? [], B.tags ?? []);
+const noteA = A.extensions?.depth_prompt, noteB = B.extensions?.depth_prompt;
+cmp('角色备注.内容', noteA?.prompt, noteB?.prompt);
+if (noteA?.prompt || noteB?.prompt) {
+  cmp('角色备注.深度', noteA?.depth ?? 4, noteB?.depth ?? 4);
+  cmp('角色备注.角色', noteA?.role || 'system', noteB?.role || 'system');
+}
 const ga = A.alternate_greetings || [], gb = B.alternate_greetings || [];
 cmp('备选开场白数量', ga.length, gb.length);
 ga.forEach((g, i) => cmp(`备选开场白 [${i + 1}]`, g, gb[i]));
@@ -67,7 +74,9 @@ const entryView = e => {
     顺序: e.insertion_order, 概率: x.useProbability && x.probability !== 100 ? x.probability : null,
     不可被激活: !!x.exclude_recursion, 不可激活: !!x.prevent_recursion, 延迟递归: x.delay_until_recursion || null,
     黏性: x.sticky || null, 冷却: x.cooldown || null, 延迟: x.delay || null, 扫描深度: x.scan_depth ?? null,
-    向量化: !!x.vectorized, 群组: x.group || null, 内容: e.content,
+    向量化: !!x.vectorized, 群组: x.group || null,
+    群组覆盖: x.group ? !!x.group_override : null, 群组权重: x.group ? x.group_weight ?? 100 : null,
+    内容: e.content,
   };
 };
 const group = list => {
@@ -99,26 +108,49 @@ const regexView = r => ({
   仅显示: !!r.markdownOnly, 仅提示词: !!r.promptOnly, 编辑时运行: !!r.runOnEdit,
   最小深度: r.minDepth ?? null, 最大深度: r.maxDepth ?? null, 替换宏: r.substituteRegex || 0,
 });
+function cmpOrdered(label, a, b, nameKey, view) {
+  cmp(`${label}数量`, a.length, b.length);
+  cmp(`${label}顺序`, a.map(item => item[nameKey]), b.map(item => item[nameKey]));
+  const groupByName = list => {
+    const m = new Map();
+    for (const item of list) {
+      const k = item[nameKey] || '';
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(item);
+    }
+    return m;
+  };
+  const ma = groupByName(a), mb = groupByName(b);
+  for (const [name, list] of ma) {
+    const otherList = mb.get(name) || [];
+    list.forEach((item, i) => {
+      const tag = `${label}「${name}」${list.length > 1 ? `#${i + 1}` : ''}`;
+      if (!otherList[i]) { diffs.push(`${tag}：新卡里没有`); return; }
+      const va = view(item), vb = view(otherList[i]);
+      for (const key of Object.keys(va)) cmp(`${tag}.${key}`, va[key], vb[key]);
+    });
+  }
+  for (const [name, list] of mb) {
+    const oldCount = (ma.get(name) || []).length;
+    for (let i = oldCount; i < list.length; i++) {
+      const tag = `${label}「${name}」${list.length > 1 ? `#${i + 1}` : ''}`;
+      diffs.push(`${tag}：旧卡里没有（新增）`);
+    }
+  }
+}
+
 const ra = A.extensions?.regex_scripts || [], rb = B.extensions?.regex_scripts || [];
-cmp('正则数量', ra.length, rb.length);
-for (const r of ra) {
-  const o = rb.find(x => x.scriptName === r.scriptName);
-  if (!o) { diffs.push(`正则「${r.scriptName}」：新卡里没有`); continue; }
-  const va = regexView(r), vb = regexView(o);
-  for (const k of Object.keys(va)) cmp(`正则「${r.scriptName}」.${k}`, va[k], vb[k]);
-}
-for (const r of rb) if (!ra.find(x => x.scriptName === r.scriptName)) diffs.push(`正则「${r.scriptName}」：旧卡里没有（新增）`);
+cmpOrdered('正则', ra, rb, 'scriptName', regexView);
 
+const scriptView = s => ({
+  启用: !!s.enabled, 内容: s.content, 介绍: s.info,
+  按钮启用: s.button?.enabled !== false,
+  按钮列表: (s.button?.buttons ?? []).map(b => ({ 名称: b.name, 可见: b.visible !== false })),
+});
 const sa = A.extensions?.tavern_helper?.scripts || [], sb = B.extensions?.tavern_helper?.scripts || [];
-cmp('酒馆助手脚本数量', sa.length, sb.length);
-for (const s of sa) {
-  const o = sb.find(x => x.name === s.name);
-  if (!o) { diffs.push(`脚本「${s.name}」：新卡里没有`); continue; }
-  cmp(`脚本「${s.name}」.启用`, !!s.enabled, !!o.enabled);
-  cmp(`脚本「${s.name}」.内容`, s.content, o.content);
-}
+cmpOrdered('酒馆助手脚本', sa, sb, 'name', scriptView);
 
-if (!diffs.length) console.log('✓ 两张卡在开场白、角色描述、世界书、正则、脚本上完全一致');
+if (!diffs.length) console.log('✓ 两张卡的已比对字段一致（角色设定、开场白、世界书、正则、酒馆助手脚本）');
 else {
   console.log(`共 ${diffs.length} 处不同：`);
   diffs.forEach(d => console.log('- ' + d));

@@ -1,4 +1,4 @@
-// 生成 400x600 渐变占位头像，tavern_sync 打包 PNG 角色卡需要头像存在。
+// 生成 400x600 渐变占位头像，供 pack_card.js 打包 PNG 角色卡使用。
 // 用法: node scripts/placeholder_avatar.js <输出路径.png>
 const fs = require('fs');
 const zlib = require('zlib');

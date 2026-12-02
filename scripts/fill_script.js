@@ -1,5 +1,4 @@
-// 把代码文件写入 index.yaml 中某个酒馆助手脚本的「内容」字段。
-// tavern_sync 的脚本库只接受直接写在 index.yaml 里的内容，不支持「文件:」引用，所以打包前用本脚本同步。
+// 把代码文件写入 index.yaml 中某个酒馆助手脚本的「内容」字段（也可在 index.yaml 中直接用「文件:」引用）。
 // 用法: node scripts/fill_script.js <作品目录> <脚本名称> <代码文件>
 //   例: node scripts/fill_script.js works/某作品 变量结构 MVU/变量结构.js
 const fs = require('fs');
