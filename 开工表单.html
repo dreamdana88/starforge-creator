@@ -162,9 +162,15 @@ input[aria-invalid="true"] { outline: 2px solid var(--warn); outline-offset: -1p
           <select id="source"><option value="原创">原创</option><option value="同人">同人</option></select></div>
         <div class="field" id="origWrap"><label for="orig">原作 / 参考资料</label><input type="text" id="orig" placeholder="原著名、版本、时间节点"></div>
       </div>
+      <div class="field"><span class="label">性向 <span class="hint">（可多选，不选则未定）</span></span>
+        <div class="chips" data-group="orientation">
+          <label class="chip"><input type="checkbox" value="BG">BG</label>
+          <label class="chip"><input type="checkbox" value="GL">GL</label>
+          <label class="chip"><input type="checkbox" value="GB">GB</label>
+          <label class="chip"><input type="checkbox" value="无 CP">无 CP</label>
+        </div>
+      </div>
       <div class="row">
-        <div class="field"><label for="orientation">性向</label>
-          <select id="orientation"><option>未定</option><option>BG</option><option>GL</option><option>GB</option><option>BL</option><option>全性向</option><option>无 CP</option></select></div>
         <div class="field"><label for="genre">题材</label><input type="text" id="genre" placeholder="古风江湖、现代都市、西幻……"></div>
         <div class="field"><label for="scale">世界规模</label>
           <select id="scale"><option>未定</option><option value="小">小（单一场景 / 日常）</option><option value="中">中（一座城、一个组织）</option><option value="大">大（多地域、多势力）</option></select></div>
@@ -286,7 +292,7 @@ const RULES = [
 ];
 const RULE_LABEL = { '炼金之艺-女': '炼金之艺·女（女性主权）', '炼金之艺-男': '炼金之艺·男' };
 const $ = id => document.getElementById(id);
-const KEY = 'starforge-kickoff-form';
+const KEY = 'starforge-kickoff-form-v2';
 
 function modCard(m, i, group) {
   const [name, file, note, on, locked] = m;
@@ -370,7 +376,8 @@ function buildSheet() {
                 ...OPT.filter((m, i) => document.querySelector(`[data-opt="${i}"]`).checked)]
     .map(m => m[1] === 'mvu' ? 'MVU 30–34' : m[1]);
   const rules = RULES.map(r => r[0]).filter(r => r !== '生成规范' && ruleOn(r));
-  const core = [$('core').value.trim(), $('orientation').value !== '未定' ? `性向：${$('orientation').value}` : '', $('genre').value.trim() ? `题材：${$('genre').value.trim()}` : ''].filter(Boolean).join('\n');
+  const oris = [...document.querySelectorAll('[data-group="orientation"] input:checked')].map(i => i.value);
+  const core = [$('core').value.trim(), oris.length ? `性向：${oris.join('、')}` : '', $('genre').value.trim() ? `题材：${$('genre').value.trim()}` : ''].filter(Boolean).join('\n');
   const L = [];
   L.push(`# 开工表：${work}`, '', `> 由开工表单生成。开关：${$('sheetMode').value}。AI 开工时只补空白处，并把自己的理解写在旁边供女主角核对。`);
   L.push('> 任务卡由 AI 在每个模块开工前追加（格式见 `templates/开工表-template.md`）。', '', '填写空白处，适用选项勾选即可；没有的内容填“无”。', '', '---', '', '## 作品总表', '');
