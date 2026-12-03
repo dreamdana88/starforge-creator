@@ -3,166 +3,1206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>星辰工坊开工表单</title>
+<title>星辰工坊 · 作品立项手账</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f6f3fb;
-  --bg-glow: #ece4fb;
-  --surface: #ffffff;
-  --surface-2: #faf8fe;
-  --text: #2a2438;
-  --text-2: #6c6480;
-  --border: #e3dcef;
-  --accent: #8a6cc8;
-  --accent-2: #c58fb4;
-  --accent-soft: #efe8fb;
-  --ok: #4f9a7a;
-  --warn: #b7791f;
-  --radius: 14px;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* 严格三档正文尺度（顶栏字标与页首 H1 除外，无小于 13px 的文字） */
+  --text-heading: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
+
+  /* 象牙鎏金（浅色宣纸手账） */
+  --paper: #f6f1e7;
+  --paper-deep: #ede6d6;
+  --paper-raised: #fcf9f2;
+  --paper-input: #f1eadc;
+  --ink: #1e2d34;
+  --ink-muted: #526269;
+  --gold: #8c6a2f;
+  --gold-bright: #b08a46;
+  --gold-line: rgba(140, 106, 47, 0.28);
+  --gold-line-strong: rgba(140, 106, 47, 0.54);
+  --gold-soft: rgba(140, 106, 47, 0.11);
+  --cta-bg: #20343d;
+  --cta-bg-hover: #17272e;
+  --cta-fg: #f8f2e4;
+  --ok: #2f6d54;
+  --ok-soft: rgba(47, 109, 84, 0.1);
+  --warn: #9c4c26;
+  --warn-soft: rgba(156, 76, 38, 0.09);
+  --shadow-folio: 0 18px 44px -22px rgba(30, 45, 52, 0.18), 0 2px 8px -2px rgba(30, 45, 52, 0.06);
+  --header-bg: rgba(246, 241, 231, 0.88);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+:root[data-theme="dark"] {
+  --paper: #121822;
+  --paper-deep: #0e131c;
+  --paper-raised: #18202e;
+  --paper-input: #1d2738;
+  --ink: #ebe4d6;
+  --ink-muted: #9aa5b4;
+  --gold: #d5b473;
+  --gold-bright: #e3c68c;
+  --gold-line: rgba(213, 180, 115, 0.22);
+  --gold-line-strong: rgba(213, 180, 115, 0.5);
+  --gold-soft: rgba(213, 180, 115, 0.13);
+  --cta-bg: #d5b473;
+  --cta-bg-hover: #e3c68c;
+  --cta-fg: #121822;
+  --ok: #78c2a1;
+  --ok-soft: rgba(120, 194, 161, 0.12);
+  --warn: #e09c69;
+  --warn-soft: rgba(224, 156, 105, 0.13);
+  --shadow-folio: 0 22px 48px -20px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.32);
+  --header-bg: rgba(18, 24, 34, 0.88);
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #17141f; --bg-glow: #221c33; --surface: #201b2b; --surface-2: #262035;
-    --text: #ece7f6; --text-2: #a59cba; --border: #362e48;
-    --accent: #b49ae8; --accent-2: #e0a9cd; --accent-soft: #2c2440;
-    --ok: #7cc4a3; --warn: #e2b05a;
+    --paper: #121822;
+    --paper-deep: #0e131c;
+    --paper-raised: #18202e;
+    --paper-input: #1d2738;
+    --ink: #ebe4d6;
+    --ink-muted: #9aa5b4;
+    --gold: #d5b473;
+    --gold-bright: #e3c68c;
+    --gold-line: rgba(213, 180, 115, 0.22);
+    --gold-line-strong: rgba(213, 180, 115, 0.5);
+    --gold-soft: rgba(213, 180, 115, 0.13);
+    --cta-bg: #d5b473;
+    --cta-bg-hover: #e3c68c;
+    --cta-fg: #121822;
+    --ok: #78c2a1;
+    --ok-soft: rgba(120, 194, 161, 0.12);
+    --warn: #e09c69;
+    --warn-soft: rgba(224, 156, 105, 0.13);
+    --shadow-folio: 0 22px 48px -20px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.32);
+    --header-bg: rgba(18, 24, 34, 0.88);
   }
 }
-:root[data-theme="dark"] {
-  --bg: #17141f; --bg-glow: #221c33; --surface: #201b2b; --surface-2: #262035;
-  --text: #ece7f6; --text-2: #a59cba; --border: #362e48;
-  --accent: #b49ae8; --accent-2: #e0a9cd; --accent-soft: #2c2440;
-  --ok: #7cc4a3; --warn: #e2b05a;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: radial-gradient(circle at 15% 0%, var(--bg-glow), var(--bg) 55%);
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  padding: 32px 16px 64px;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 900px 420px at 14% -4%, var(--gold-soft), transparent 70%),
+    radial-gradient(ellipse 720px 480px at 92% 18%, var(--gold-soft), transparent 72%);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-nav { position: sticky; top: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-nav .logo { font-weight: 700; font-size: 1.05em; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-nav p { font-size: .8em; color: var(--text-2); margin: 6px 0 14px; }
-nav a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 9px; color: var(--text); text-decoration: none; font-size: .9em; }
-nav a:hover { background: var(--accent-soft); }
-nav a span { color: var(--accent); font-variant-numeric: tabular-nums; }
-nav .theme { margin-top: 14px; width: 100%; }
-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-header h1 { font-size: 1.5em; }
-header p { color: var(--text-2); font-size: .92em; margin-top: 4px; }
-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-section h2 { font-size: 1.05em; display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
-section h2 small { color: var(--accent); font-weight: 600; font-size: .78em; }
-section .desc { color: var(--text-2); font-size: .85em; margin-bottom: 14px; }
-.field { margin-bottom: 14px; }
+
+/* 顶部细纸纹与极淡星轨暗纹背景层 */
+.celestial-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+}
+.celestial-backdrop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 单行书眉顶栏 */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease), backdrop-filter 200ms var(--ease);
+}
+.masthead.scrolled {
+  background-color: var(--header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--gold-line);
+}
+.masthead-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-star {
+  color: var(--gold);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.nav-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: var(--text-body);
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+  white-space: nowrap;
+}
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+  outline: none;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+}
+.theme-toggle:hover {
+  background-color: var(--gold-soft);
+  border-color: var(--gold-line-strong);
+}
+.theme-toggle svg { width: 15px; height: 15px; color: var(--gold); }
+
+/* 主工作区：左侧舒展手账页 + 右侧星辰立项卷宗 */
+.workspace {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 32px 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(350px, 0.92fr);
+  gap: 56px;
+  align-items: start;
+}
+.ledger-main,
+.folio-column,
+.chapter {
+  min-width: 0;
+}
+
+/* 书页页眉（直入工作台，无营销 banner） */
+.ledger-head {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--gold-line);
+  margin-bottom: 30px;
+}
+.ledger-head h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.ledger-head p {
+  margin-top: 8px;
+  color: var(--ink-muted);
+  max-width: 58ch;
+  font-size: var(--text-body);
+}
+
+/* 快捷开局预设条 */
+.presets-bar {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.presets-label {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.preset-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preset-pill {
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
+}
+.preset-pill:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  transform: translateY(-1px);
+}
+.preset-pill.active {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-fg);
+}
+
+/* 章节（用留白与细金星轨分隔，不套边框卡片） */
+.chapter {
+  padding: 0 0 34px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid var(--gold-line);
+  scroll-margin-top: 84px;
+}
+.chapter:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.chapter-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.chapter-title h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.chapter-star {
+  color: var(--gold);
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+.chapter-desc {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  margin-bottom: 20px;
+  max-width: 62ch;
+}
+
+/* 表单字段 */
+.field { margin-bottom: 20px; }
 .field:last-child { margin-bottom: 0; }
-.field > label, .field > .label { display: block; font-size: .88em; font-weight: 600; margin-bottom: 6px; }
-.field .hint { font-weight: 400; color: var(--text-2); font-size: .92em; }
-.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-input[type=text], textarea, select {
-  width: 100%; font: inherit; font-size: .92em; color: var(--text);
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px;
+.field-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
-textarea { min-height: 72px; resize: vertical; }
-input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); font-size: .88em; cursor: pointer; user-select: none; }
-.chip:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.chip:has(input:disabled) { opacity: .7; cursor: default; }
-.chip input { accent-color: var(--accent); }
-.mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-.mod { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); cursor: pointer; }
-.mod:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.mod input { margin-top: 4px; accent-color: var(--accent); }
-.mod b { font-size: .9em; display: block; }
-.mod small { color: var(--text-2); font-size: .78em; display: block; }
-.sub { margin: 10px 0 0 4px; padding-left: 12px; border-left: 2px solid var(--border); }
-.notice { font-size: .85em; padding: 10px 12px; border-radius: 9px; background: var(--accent-soft); color: var(--text); margin-top: 10px; }
-.notice.warn { border-left: 3px solid var(--warn); }
+.field-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.field-hint {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background-color: var(--paper-input);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.72;
+}
+textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.65;
+}
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  background-color: var(--paper-raised);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+input[aria-invalid="true"] {
+  border-color: var(--warn);
+  box-shadow: 0 0 0 3px var(--warn-soft);
+}
+.field-error {
+  margin-top: 8px;
+  font-size: var(--text-sm);
+  color: var(--warn);
+}
+
+/* 连接式分段单选控件（替代按钮墙） */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background-color: var(--paper-input);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+  max-width: 100%;
+}
+.segmented.full { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+.segmented label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+.segmented label:hover { color: var(--ink); }
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.segmented label:has(input:checked) {
+  background-color: var(--paper-raised);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(30, 45, 52, 0.12), inset 0 0 0 1px var(--gold-line);
+}
+.segmented label:has(input:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* 作品形态选择（带简短释义，四格一体） */
+.form-kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.kind-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 15px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  background-color: var(--paper-raised);
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.kind-option:hover { border-color: var(--gold-line-strong); }
+.kind-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.kind-option strong {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kind-option strong::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-line-strong);
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.kind-option span {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+.kind-option:has(input:checked) {
+  border-color: var(--gold);
+  background-color: var(--gold-soft);
+}
+.kind-option:has(input:checked) strong::after {
+  border-color: var(--gold);
+  background-color: var(--gold);
+  box-shadow: inset 0 0 0 3px var(--paper-raised);
+}
+
+/* 头像拖拽上传区 */
+.avatar-row {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+.avatar-drop {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px dashed var(--gold-line-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--paper-raised);
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+}
+.avatar-drop:hover,
+.avatar-drop.dragover {
+  border-color: var(--gold);
+  background-color: var(--gold-soft);
+}
+.avatar-drop input { display: none; }
+.avatar-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid var(--gold-line);
+  background-color: var(--paper-input);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+.avatar-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.avatar-copy strong {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--ink);
+}
+.avatar-copy span {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+.avatar-clear {
+  align-self: center;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  background: transparent;
+  border: none;
+  padding: 6px 8px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.avatar-clear:hover { color: var(--warn); }
+
+/* 交互多选标签（性向 / 创作法则） */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background-color: var(--paper-raised);
+  font-size: var(--text-sm);
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+}
+.chip:hover { border-color: var(--gold-line-strong); }
+.chip:has(input:checked) {
+  border-color: var(--gold);
+  background-color: var(--gold-soft);
+  font-weight: 500;
+}
+.chip:has(input:disabled) {
+  opacity: 0.78;
+  cursor: default;
+}
+.chip input {
+  accent-color: var(--gold);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+/* 模块分组：清爽双列勾选行（零嵌套卡片牢笼） */
+.mod-group {
+  margin-bottom: 22px;
+}
+.mod-group:last-child { margin-bottom: 0; }
+.mod-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mod-group-head h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+.mod-group-head span {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+.mod-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.mod-item:hover {
+  background-color: var(--paper-raised);
+  border-color: var(--gold-line);
+}
+.mod-item:has(input:checked) {
+  background-color: var(--paper-raised);
+  border-color: var(--gold-line-strong);
+}
+.mod-item:has(input:disabled) {
+  opacity: 0.72;
+  cursor: default;
+}
+.mod-item input {
+  accent-color: var(--gold);
+  width: 15px;
+  height: 15px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.mod-item strong {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.mod-item small {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.sub-drawer {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-left: 2px solid var(--gold);
+  background-color: var(--paper-raised);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.sub-drawer .field { margin-bottom: 14px; }
+.sub-drawer .field:last-child { margin-bottom: 0; }
+
+/* 折叠工作流偏好 */
+details.prefs {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--gold-line);
+}
+details.prefs summary {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+details.prefs summary::-webkit-details-marker { display: none; }
+details.prefs summary::before {
+  content: "▸";
+  color: var(--gold);
+  transition: transform 180ms var(--ease);
+}
+details.prefs[open] summary::before { transform: rotate(90deg); }
+details.prefs .prefs-body {
+  margin-top: 14px;
+}
+
+/* 右侧：星辰立项卷宗（象牙鎏金装帧卡） */
+.folio-column {
+  position: sticky;
+  top: 84px;
+}
+.folio {
+  position: relative;
+  background-color: var(--paper-raised);
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-folio);
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+/* 卷宗内细金装帧框线 */
+.folio::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--gold-line);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.folio > * { position: relative; z-index: 1; }
+
+.folio-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gold-line);
+}
+.folio-heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+/* 卷宗视图：装帧档案摘要 */
+.folio-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.folio-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-line-strong);
+  background-color: var(--paper-input);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+.folio-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.folio-title-block { min-width: 0; flex: 1; }
+.folio-work-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  word-break: break-word;
+}
+.folio-subline {
+  margin-top: 4px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+}
+.meta-item dt {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+.meta-item dd {
+  font-size: var(--text-body);
+  color: var(--ink);
+  font-weight: 500;
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.folio-list-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.folio-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-sm);
+}
+.folio-row .k { color: var(--ink-muted); flex-shrink: 0; }
+.folio-row .v {
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.folio-notice {
+  padding: 10px 12px;
+  border-left: 2px solid var(--warn);
+  background-color: var(--warn-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+/* 源码视图 */
+.source-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.source-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.copy-inline {
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.copy-inline:hover {
+  background-color: var(--gold-soft);
+  border-color: var(--gold);
+}
+pre.code-preview {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--paper-input);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  max-height: 360px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 唯一主操作按钮 + 轻巧次操作 */
+.folio-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+.btn-primary {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cta-fg);
+  background-color: var(--cta-bg);
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+}
+.btn-primary:hover {
+  background-color: var(--cta-bg-hover);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.secondary-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: var(--text-sm);
+}
+.text-btn {
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-line-strong);
+  text-underline-offset: 4px;
+  transition: color 160ms var(--ease);
+}
+.text-btn:hover { color: var(--ink); }
+
+/* AI 开工口令条 */
+.command-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--paper-input);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+.command-text {
+  color: var(--ink);
+  word-break: break-word;
+  line-height: 1.45;
+}
+.command-copy {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--gold);
+  background: var(--paper-raised);
+  border: 1px solid var(--gold-line);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.command-copy:hover {
+  background-color: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+.status-box {
+  font-size: var(--text-sm);
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background-color: var(--paper-input);
+  border-left: 2px solid var(--gold);
+  color: var(--ink);
+}
+.status-box[data-status="success"] {
+  border-left-color: var(--ok);
+  background-color: var(--ok-soft);
+}
+.status-box[data-status="failure"] {
+  border-left-color: var(--warn);
+  background-color: var(--warn-soft);
+}
+.status-box ul { margin: 6px 0 0 18px; }
+.status-box li { margin-top: 2px; }
+
+.toast {
+  font-size: var(--text-sm);
+  color: var(--ok);
+  text-align: center;
+  min-height: 1.3em;
+}
+.folio-footnote {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
 .hidden { display: none !important; }
-aside.out { position: sticky; top: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 48px); }
-.tabs { display: flex; gap: 6px; }
-.tabs button, .btn { font: inherit; font-size: .85em; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
-.tabs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border: none; color: #fff; }
-.actions { display: flex; flex-wrap: wrap; gap: 6px; }
-pre { flex: 1; overflow: auto; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .78em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 12px; min-height: 240px; }
-.field-error { color: var(--warn); font-size: .85em; margin-top: -6px; }
-input[aria-invalid="true"] { outline: 2px solid var(--warn); outline-offset: -1px; }
-.status { font-size: .85em; padding: 10px 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); }
-.status[data-status="success"] { border-color: var(--ok); }
-.status[data-status="failure"] { border-color: var(--warn); }
-.status ul { margin: 4px 0 0 18px; }
-.toast { font-size: .8em; color: var(--ok); min-height: 1.2em; }
-@media (max-width: 1080px) {
-  .shell { grid-template-columns: minmax(0, 1fr); }
-  nav, aside.out { position: static; max-height: none; }
-  nav .links { display: flex; flex-wrap: wrap; gap: 4px; }
-  pre { max-height: 480px; }
+
+/* 温和首屏渐显 */
+@keyframes pageReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ledger-main { animation: pageReveal 360ms var(--ease) both; }
+.folio-column { animation: pageReveal 420ms var(--ease) 60ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ledger-main, .folio-column { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 1020px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 16px 24px 64px;
+  }
+  .folio-column { position: static; }
+  .masthead-inner { padding: 14px 24px; }
+  .nav-links { gap: 16px; }
+}
+
+@media (max-width: 720px) {
+  .masthead-inner { padding: 12px 16px; gap: 10px; }
+  .brand { font-size: 1.2rem; }
+  .nav-links { display: none; }
+  .workspace { padding: 12px 16px 56px; gap: 28px; }
+  .presets-bar { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .preset-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .preset-pill { text-align: center; padding: 7px 10px; }
+  .field-grid-2,
+  .field-grid-3,
+  .form-kinds,
+  .mod-grid,
+  .folio-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .segmented.full { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .segmented.stack-sm { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .avatar-row { flex-direction: column; }
+  .folio { padding: 20px 16px 18px; }
+  .folio-top { flex-wrap: wrap; }
+  .command-box { flex-direction: column; align-items: stretch; }
+  .command-copy { width: 100%; text-align: center; }
 }
 </style>
 </head>
 <body>
-<div class="shell">
-  <nav>
-    <div class="logo">✦ 星辰工坊</div>
-    <p>开工前填好，生成 CARD_CONFIG 与开工表，放进作品目录交给 AI。</p>
-    <div class="links">
-      <a href="#s1"><span>01</span>作品</a>
-      <a href="#s2"><span>02</span>创作定位</a>
-      <a href="#s3"><span>03</span>主角色</a>
-      <a href="#s4"><span>04</span>开关</a>
-      <a href="#s5"><span>05</span>法则</a>
-      <a href="#s6"><span>06</span>模块</a>
-    </div>
-    <button class="btn theme" id="themeBtn" type="button">切换深浅色</button>
-  </nav>
 
-  <main>
-    <header>
-      <h1>开工表单</h1>
-      <p>不确定的地方留空或选「未定」，AI 开工时会在必停点问你。草稿自动保存在本浏览器。</p>
-    </header>
+<div class="celestial-backdrop" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+    <circle cx="1220" cy="140" r="320" stroke="currentColor" style="color:var(--gold-line)" stroke-width="0.8" stroke-dasharray="3 7"/>
+    <circle cx="1220" cy="140" r="210" stroke="currentColor" style="color:var(--gold-line)" stroke-width="0.7"/>
+    <circle cx="180" cy="760" r="280" stroke="currentColor" style="color:var(--gold-line)" stroke-width="0.7" stroke-dasharray="2 8"/>
+    <path d="M1220 116 L1223 137 L1244 140 L1223 143 L1220 164 L1217 143 L1196 140 L1217 137 Z" fill="currentColor" style="color:var(--gold-line)"/>
+  </svg>
+</div>
 
-    <section id="s1">
-      <h2><small>01</small>作品</h2>
-      <p class="desc">作品名就是 <code>works/</code> 下的目录名。</p>
-      <div class="row">
-        <div class="field"><label for="workName">作品名</label><input type="text" id="workName" placeholder="例如：萧逸尘"></div>
-        <div class="field"><label for="cardName">卡名 <span class="hint">（酒馆中显示，空则同作品名）</span></label><input type="text" id="cardName"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="author">作者</label><input type="text" id="author"></div>
-        <div class="field"><label for="version">版本</label><input type="text" id="version" value="0.1.0"></div>
-        <div class="field"><label for="avatar">头像</label>
-          <select id="avatar"><option value="user">我会提供 头像.png</option><option value="placeholder">先用占位图</option></select></div>
-      </div>
-      <div class="field" id="avatarFileWrap"><label for="avatarFile">头像图片 <span class="hint">（可选，PNG；写入作品目录时一并复制为 头像.png，也可以之后自己放）</span></label>
-        <input type="file" id="avatarFile" accept="image/png"></div>
-      <p class="field-error hidden" id="nameError"></p>
-    </section>
+<header class="masthead" id="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.5L14.2 9.8L22.5 12L14.2 14.2L12 22.5L9.8 14.2L1.5 12L9.8 9.8L12 1.5Z"/>
+      </svg>
+      <span>星辰工坊</span>
+    </a>
+    <nav class="nav-links" aria-label="手账目录">
+      <a href="#sec-work">作品卷首</a>
+      <a href="#sec-position">创作定位</a>
+      <a href="#sec-cast">主角色与法则</a>
+      <a href="#sec-modules">模块与玩法</a>
+    </nav>
+    <button class="theme-toggle" id="themeBtn" type="button" aria-label="切换象牙浅色与星夜深色">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <span id="themeLabel">星夜模式</span>
+    </button>
+  </div>
+</header>
 
-    <section id="s2">
-      <h2><small>02</small>创作定位</h2>
-      <p class="desc">对应开工表「作品总表」。</p>
-      <div class="field"><span class="label">创作类型</span>
-        <div class="chips" data-group="kind">
-          <label class="chip"><input type="checkbox" value="角色卡" checked>角色卡</label>
-          <label class="chip"><input type="checkbox" value="世界书">世界书</label>
-          <label class="chip"><input type="checkbox" value="NPC">NPC</label>
+<div class="workspace" id="top">
+  <main class="ledger-main">
+    <div class="ledger-head">
+      <h1>新作品立项手账</h1>
+      <p>写下想创造的世界与人物轮廓，不确定的地方放心留空。开工时宙之花会在关键节点与你逐一确认，草稿自动保存在本机浏览器。</p>
+      <div class="presets-bar">
+        <span class="presets-label">快捷开局：</span>
+        <div class="preset-list" id="presetList">
+          <button type="button" class="preset-pill" data-preset="solo">单人恋爱卡</button>
+          <button type="button" class="preset-pill" data-preset="ensemble">多角色大世界</button>
+          <button type="button" class="preset-pill" data-preset="fanfic">同人剧情卡</button>
+          <button type="button" class="preset-pill" data-preset="mvu">MVU 互动卡</button>
         </div>
       </div>
-      <div class="row">
-        <div class="field"><label for="source">创作来源</label>
-          <select id="source"><option value="原创">原创</option><option value="同人">同人</option></select></div>
-        <div class="field" id="origWrap"><label for="orig">原作 / 参考资料</label><input type="text" id="orig" placeholder="原著名、版本、时间节点"></div>
+    </div>
+
+    <!-- 篇章一：作品卷首 -->
+    <section class="chapter" id="sec-work">
+      <div class="chapter-title">
+        <span class="chapter-star" aria-hidden="true">✦</span>
+        <h2>作品卷首</h2>
       </div>
-      <div class="field"><span class="label">性向 <span class="hint">（可多选，不选则未定）</span></span>
+      <p class="chapter-desc">作品名会作为本地目录名保存，酒馆里显示的卡名可以和它不同。</p>
+
+      <div class="field field-grid-2">
+        <div>
+          <label class="field-label" for="workName">作品名</label>
+          <input type="text" id="workName" placeholder="例如：萧逸尘">
+          <p class="field-error hidden" id="nameError"></p>
+        </div>
+        <div>
+          <label class="field-label" for="cardName">酒馆显示卡名 <span class="field-hint">留空则同作品名</span></label>
+          <input type="text" id="cardName" placeholder="可选，用于角色卡标题">
+        </div>
+      </div>
+
+      <div class="field field-grid-2">
+        <div>
+          <label class="field-label" for="author">作者署名</label>
+          <input type="text" id="author" placeholder="你的笔名">
+        </div>
+        <div>
+          <label class="field-label" for="version">初始版本</label>
+          <input type="text" id="version" value="0.1.0">
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">角色卡封面 <span class="field-hint">支持 PNG 拖拽上传，或先用占位图</span></span>
+        <div class="avatar-row">
+          <label class="avatar-drop" id="avatarDrop">
+            <input type="file" id="avatarFile" accept="image/png">
+            <span class="avatar-thumb" id="avatarThumb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/>
+                <path d="M12 6L13.4 10.6L18 12L13.4 13.4L12 18L10.6 13.4L6 12L10.6 10.6Z" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <span class="avatar-copy">
+              <strong id="avatarTitle">选择或拖入 PNG 封面</strong>
+              <span id="avatarSub">写入作品目录时自动保存为 头像.png，也可以留空改日再放</span>
+            </span>
+          </label>
+          <button type="button" class="avatar-clear hidden" id="avatarClear">移除图片</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">未上传封面时的处理</span>
+        <div class="segmented stack-sm" role="radiogroup" aria-label="未上传封面时的处理">
+          <label><input type="radio" name="avatarMode" value="user" checked>稍后由我提供 头像.png</label>
+          <label><input type="radio" name="avatarMode" value="placeholder">先用工坊占位图</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 篇章二：创作定位 -->
+    <section class="chapter" id="sec-position">
+      <div class="chapter-title">
+        <span class="chapter-star" aria-hidden="true">✦</span>
+        <h2>创作定位</h2>
+      </div>
+      <p class="chapter-desc">定下作品形态、来源、性向与叙事口吻，决定后续模块的推荐组合。</p>
+
+      <div class="field">
+        <span class="field-label">作品形态</span>
+        <div class="form-kinds" role="radiogroup" aria-label="作品形态">
+          <label class="kind-option">
+            <input type="radio" name="workKind" value="单人角色卡" checked>
+            <strong>单人角色卡</strong>
+            <span>聚焦一位核心角色，配套轻量世界书</span>
+          </label>
+          <label class="kind-option">
+            <input type="radio" name="workKind" value="多角色群像卡">
+            <strong>多角色群像卡</strong>
+            <span>多位主角色同台，自动配角色列表索引</span>
+          </label>
+          <label class="kind-option">
+            <input type="radio" name="workKind" value="世界观剧情卡">
+            <strong>世界观剧情卡</strong>
+            <span>多势力大世界与强主线推进</span>
+          </label>
+          <label class="kind-option">
+            <input type="radio" name="workKind" value="独立世界书">
+            <strong>独立世界书</strong>
+            <span>单写世界设定集，不生成主角色与开场白</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field field-grid-2">
+        <div>
+          <span class="field-label">创作来源</span>
+          <div class="segmented" role="radiogroup" aria-label="创作来源">
+            <label><input type="radio" name="source" value="原创" checked>原创</label>
+            <label><input type="radio" name="source" value="同人">同人</label>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="genre">题材氛围</label>
+          <input type="text" id="genre" placeholder="古风江湖、现代都市、西幻宫廷……">
+        </div>
+      </div>
+
+      <div class="field hidden" id="origWrap">
+        <label class="field-label" for="orig">原作与参考资料 <span class="field-hint">选择同人时建议填写</span></label>
+        <input type="text" id="orig" placeholder="原著名、具体版本、故事切入时间节点">
+      </div>
+
+      <div class="field">
+        <span class="field-label">性向 <span class="field-hint">可多选，不选则留待开工确认</span></span>
         <div class="chips" data-group="orientation">
           <label class="chip"><input type="checkbox" value="BG">BG</label>
           <label class="chip"><input type="checkbox" value="GL">GL</label>
@@ -170,160 +1210,349 @@ input[aria-invalid="true"] { outline: 2px solid var(--warn); outline-offset: -1p
           <label class="chip"><input type="checkbox" value="无 CP">无 CP</label>
         </div>
       </div>
-      <div class="row">
-        <div class="field"><label for="genre">题材</label><input type="text" id="genre" placeholder="古风江湖、现代都市、西幻……"></div>
-        <div class="field"><label for="scale">世界规模</label>
-          <select id="scale"><option>未定</option><option value="小">小（单一场景 / 日常）</option><option value="中">中（一座城、一个组织）</option><option value="大">大（多地域、多势力）</option></select></div>
-      </div>
-      <div class="field"><label for="core">核心要求 <span class="hint">（想要什么体验、必须有 / 绝对不要的东西）</span></label>
-        <textarea id="core" placeholder="例如：慢热的双向暗恋；他有双重身份；不要强制爱"></textarea></div>
-      <div class="field"><label for="gaze">女性凝视 <span class="hint">（可选：希望如何体现女主角的主体性，需要避开的套路）</span></label>
-        <textarea id="gaze"></textarea></div>
-    </section>
 
-    <section id="s3">
-      <h2><small>03</small>主角色</h2>
-      <p class="desc">角色描述栏最多放一位；多位主角色时，其余放世界书，并配角色列表做索引。</p>
-      <div class="field"><label for="leads">主角色名单 <span class="hint">（用逗号或顿号分隔，未定可留空）</span></label>
-        <input type="text" id="leads" placeholder="例如：萧逸尘、沈瑾言"></div>
-      <div class="field" id="placeOne"><label for="placeSingle">放在哪里</label>
-        <select id="placeSingle"><option value="desc">角色描述（多数人的习惯）</option><option value="wb">世界书绿灯</option></select></div>
-      <div class="field hidden" id="placeMany"><label for="placeMulti">多位主角色怎么放</label>
-        <select id="placeMulti"><option value="allwb">全部放世界书绿灯 + 角色列表（推荐）</option><option value="onedesc">挑一位放角色描述，其余世界书绿灯 + 角色列表</option></select>
-        <div class="sub hidden" id="pickWrap"><label for="pick" class="label">放角色描述的是</label><select id="pick"></select></div>
-      </div>
-    </section>
-
-    <section id="s4">
-      <h2><small>04</small>开关</h2>
-      <div class="row">
-        <div class="field"><label for="sheetMode">开工表</label>
-          <select id="sheetMode"><option>完整</option><option>精简</option><option>关闭</option></select></div>
-        <div class="field"><label for="pov">人称</label>
-          <select id="pov"><option>未定</option><option>第一人称</option><option>第二人称</option><option>第三人称</option></select></div>
-      </div>
-      <p class="desc">完整：每个任务开工前追加任务卡；精简：只填作品总表；关闭：不建开工表。</p>
-    </section>
-
-    <section id="s5">
-      <h2><small>05</small>法则</h2>
-      <div class="chips" data-group="rules">
-        <label class="chip"><input type="checkbox" value="生成规范" checked disabled>生成规范（常驻）</label>
-        <label class="chip"><input type="checkbox" value="女男平等" checked>女男平等</label>
-        <label class="chip"><input type="checkbox" value="炼金之艺-女" checked>炼金之艺·女</label>
-        <label class="chip"><input type="checkbox" value="炼金之艺-男" checked>炼金之艺·男</label>
-        <label class="chip"><input type="checkbox" value="人称">人称（{{user}} 全程第三人称）</label>
-        <label class="chip"><input type="checkbox" value="双语对白">双语对白</label>
-        <label class="chip"><input type="checkbox" value="同人特化" id="ruleFan">同人特化</label>
-      </div>
-    </section>
-
-    <section id="s6">
-      <h2><small>06</small>模块</h2>
-      <p class="desc">默认模块按推荐顺序进行；可选模块按需勾选，之后也可以随时点名追加。</p>
-      <div class="field"><span class="label">默认模块</span><div class="mods" id="coreMods"></div></div>
-      <div class="field"><span class="label">可选模块</span><div class="mods" id="optMods"></div>
-        <div class="sub hidden" id="mvuSub">
-          <div class="chips">
-            <label class="chip"><input type="checkbox" id="mvu4">MVU4 动态内容（EJS）</label>
-            <label class="chip"><input type="checkbox" id="mvu5" checked>MVU5 美化状态栏</label>
+      <div class="field field-grid-2">
+        <div>
+          <span class="field-label">叙事人称</span>
+          <div class="segmented full" role="radiogroup" aria-label="叙事人称">
+            <label><input type="radio" name="pov" value="未定" checked>未定</label>
+            <label><input type="radio" name="pov" value="第一人称">第一人称</label>
+            <label><input type="radio" name="pov" value="第二人称">第二人称</label>
+            <label><input type="radio" name="pov" value="第三人称">第三人称</label>
           </div>
-          <div class="field" style="margin-top:10px"><label for="mvuShow">变量更新在聊天里</label>
-            <select id="mvuShow"><option>隐藏</option><option>折叠显示</option></select></div>
         </div>
-        <div class="sub hidden" id="sbSub">
-          <div class="field"><label for="sbStyle">状态栏形式</label>
-            <select id="sbStyle"><option>未定</option><option>纯文字</option><option>美化</option></select></div>
+        <div>
+          <span class="field-label">世界规模</span>
+          <div class="segmented full" role="radiogroup" aria-label="世界规模">
+            <label><input type="radio" name="scale" value="未定" checked>未定</label>
+            <label><input type="radio" name="scale" value="小">小场景</label>
+            <label><input type="radio" name="scale" value="中">一座城</label>
+            <label><input type="radio" name="scale" value="大">大世界</label>
+          </div>
         </div>
       </div>
-      <div class="notice warn hidden" id="extNotice"></div>
+
+      <div class="field">
+        <label class="field-label" for="core">核心要求 <span class="field-hint">最想获得的体验、必写亮点或雷区</span></label>
+        <textarea id="core" placeholder="例如：慢热的双向暗恋；他藏着双重身份；不要强制爱"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="gaze">女性凝视与主体性 <span class="field-hint">可选，希望如何呈现女主角视角或避开哪些套路</span></label>
+        <textarea id="gaze" placeholder="例如：女主角手握主动权，情感张力建立在势均力敌之上"></textarea>
+      </div>
+    </section>
+
+    <!-- 篇章三：主角色与创作法则 -->
+    <section class="chapter" id="sec-cast">
+      <div class="chapter-title">
+        <span class="chapter-star" aria-hidden="true">✦</span>
+        <h2>主角色与法则</h2>
+      </div>
+      <p class="chapter-desc">角色描述栏最多放一位核心角色，多人卡其余角色放入世界书绿灯，并配角色列表索引。</p>
+
+      <div class="field" id="leadBlock">
+        <label class="field-label" for="leads">主角色名单 <span class="field-hint">用顿号或逗号分隔，未定可留空</span></label>
+        <input type="text" id="leads" placeholder="例如：萧逸尘、沈瑾言">
+      </div>
+
+      <div class="field" id="placeOne">
+        <span class="field-label">单主角色入卡位置</span>
+        <div class="segmented stack-sm" role="radiogroup" aria-label="单主角色入卡位置">
+          <label><input type="radio" name="placeSingle" value="desc" checked>放进角色描述（常规）</label>
+          <label><input type="radio" name="placeSingle" value="wb">放进世界书绿灯</label>
+        </div>
+      </div>
+
+      <div class="field hidden" id="placeMany">
+        <span class="field-label">多位主角色入卡方式</span>
+        <div class="segmented stack-sm" role="radiogroup" aria-label="多位主角色入卡方式">
+          <label><input type="radio" name="placeMulti" value="allwb" checked>全部放世界书绿灯 + 角色列表（推荐）</label>
+          <label><input type="radio" name="placeMulti" value="onedesc">挑一位放角色描述，其余放世界书</label>
+        </div>
+        <div class="sub-drawer hidden" id="pickWrap">
+          <label class="field-label" for="pick">放进角色描述的主角色</label>
+          <select id="pick"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">启用创作法则</span>
+        <div class="chips" data-group="rules">
+          <label class="chip"><input type="checkbox" value="生成规范" checked disabled>生成规范（常驻）</label>
+          <label class="chip"><input type="checkbox" value="女男平等" checked>女男平等</label>
+          <label class="chip"><input type="checkbox" value="炼金之艺-女" checked>炼金之艺·女</label>
+          <label class="chip"><input type="checkbox" value="炼金之艺-男" checked>炼金之艺·男</label>
+          <label class="chip"><input type="checkbox" value="人称">第三人称规范</label>
+          <label class="chip"><input type="checkbox" value="双语对白">双语对白</label>
+          <label class="chip"><input type="checkbox" value="同人特化" id="ruleFan">同人特化</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 篇章四：模块与玩法 -->
+    <section class="chapter" id="sec-modules">
+      <div class="chapter-title">
+        <span class="chapter-star" aria-hidden="true">✦</span>
+        <h2>创作模块与玩法</h2>
+      </div>
+      <p class="chapter-desc">按创作节奏勾选需要的模块，开工后也随时可以向宙之花点名追加；自检与打包固定执行。</p>
+
+      <div class="mod-group">
+        <div class="mod-group-head">
+          <h3>核心主干</h3>
+          <span>按推荐顺序逐项推进</span>
+        </div>
+        <div class="mod-grid" id="coreMods"></div>
+      </div>
+
+      <div class="mod-group">
+        <div class="mod-group-head">
+          <h3>剧情与人设深化</h3>
+          <span>丰富角色层次与分支走向</span>
+        </div>
+        <div class="mod-grid" id="storyMods"></div>
+      </div>
+
+      <div class="mod-group">
+        <div class="mod-group-head">
+          <h3>互动与界面玩法</h3>
+          <span>状态面板、动态变量与交互首页</span>
+        </div>
+        <div class="mod-grid" id="playMods"></div>
+
+        <div class="sub-drawer hidden" id="mvuSub">
+          <div class="field">
+            <span class="field-label">MVU 配套选项</span>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" id="mvu4">EJS 动态人设与剧情指令</label>
+              <label class="chip"><input type="checkbox" id="mvu5" checked>MVU 美化状态栏</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">聊天中变量更新展示</span>
+            <div class="segmented" role="radiogroup" aria-label="聊天中变量更新展示">
+              <label><input type="radio" name="mvuShow" value="隐藏" checked>完全隐藏</label>
+              <label><input type="radio" name="mvuShow" value="折叠显示">折叠展示变动</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-drawer hidden" id="sbSub">
+          <div class="field">
+            <span class="field-label">非 MVU 状态栏形式</span>
+            <div class="segmented" role="radiogroup" aria-label="非 MVU 状态栏形式">
+              <label><input type="radio" name="sbStyle" value="未定" checked>未定</label>
+              <label><input type="radio" name="sbStyle" value="纯文字">纯文字</label>
+              <label><input type="radio" name="sbStyle" value="美化">HTML 美化</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod-group">
+        <div class="mod-group-head">
+          <h3>周边与发布附件</h3>
+          <span>生成到附件目录，不直接写入角色卡</span>
+        </div>
+        <div class="mod-grid" id="extraMods"></div>
+      </div>
+
+      <details class="prefs">
+        <summary>工作流偏好（开工表详细度）</summary>
+        <div class="prefs-body">
+          <div class="field">
+            <span class="field-label">开工表模式 <span class="field-hint">默认完整记录每次任务卡</span></span>
+            <div class="segmented stack-sm" role="radiogroup" aria-label="开工表模式">
+              <label><input type="radio" name="sheetMode" value="完整" checked>完整（总表 + 任务卡）</label>
+              <label><input type="radio" name="sheetMode" value="精简">精简（仅总表）</label>
+              <label><input type="radio" name="sheetMode" value="关闭">关闭（不建开工表）</label>
+            </div>
+          </div>
+        </div>
+      </details>
     </section>
   </main>
 
-  <aside class="out">
-    <div class="tabs"><button type="button" class="on" data-tab="config">CARD_CONFIG</button><button type="button" data-tab="sheet">开工表</button><button type="button" data-tab="progress">进度</button></div>
-    <pre id="preview"></pre>
-    <div class="actions">
-      <button type="button" class="btn primary" id="writeBtn">写入作品目录</button>
-      <button type="button" class="btn" id="copyBtn">复制当前页</button>
-      <button type="button" class="btn" id="dlBtn">下载全部</button>
-      <button type="button" class="btn" id="resetBtn">清空</button>
+  <!-- 右侧：星辰立项卷宗 -->
+  <aside class="folio-column" aria-label="星辰立项卷宗">
+    <div class="folio">
+      <div class="folio-top">
+        <span class="folio-heading">星辰立项卷宗</span>
+        <div class="segmented" role="tablist" aria-label="卷宗视图切换">
+          <label><input type="radio" name="folioView" value="summary" checked>立项卷宗</label>
+          <label><input type="radio" name="folioView" value="source">文档源码</label>
+        </div>
+      </div>
+
+      <!-- 视图 A：可视化立项卷宗 -->
+      <div id="viewSummary">
+        <div class="folio-card-head">
+          <div class="folio-avatar" id="folioAvatar">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <circle cx="18" cy="18" r="13" stroke-dasharray="2 3"/>
+              <circle cx="18" cy="18" r="7.5" opacity="0.5"/>
+              <path d="M18 6L20 16L30 18L20 20L18 30L16 20L6 18L16 16Z" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="folio-title-block">
+            <div class="folio-work-title" id="sumTitle">未命名作品</div>
+            <div class="folio-subline" id="sumSub">单人角色卡 · 原创 · v0.1.0</div>
+          </div>
+        </div>
+
+        <dl class="folio-meta">
+          <div class="meta-item"><dt>性向与题材</dt><dd id="sumOriGenre">未定</dd></div>
+          <div class="meta-item"><dt>规模与人称</dt><dd id="sumScalePov">未定</dd></div>
+          <div class="meta-item"><dt>主角色入卡</dt><dd id="sumLeads">未定</dd></div>
+          <div class="meta-item"><dt>作者署名</dt><dd id="sumAuthor">未署名</dd></div>
+        </dl>
+
+        <div class="folio-list-block">
+          <div class="folio-row"><span class="k">启用法则</span><span class="v" id="sumRules"></span></div>
+          <div class="folio-row"><span class="k">主干模块</span><span class="v" id="sumCore"></span></div>
+          <div class="folio-row"><span class="k">扩展与附件</span><span class="v" id="sumOpt"></span></div>
+        </div>
+
+        <div class="folio-notice hidden" id="extNotice"></div>
+      </div>
+
+      <!-- 视图 B：Markdown 源码预览 -->
+      <div class="source-view hidden" id="viewSource">
+        <div class="source-bar">
+          <div class="segmented" role="tablist" aria-label="文档选择">
+            <label><input type="radio" name="docTab" value="config" checked>配置</label>
+            <label><input type="radio" name="docTab" value="sheet">开工表</label>
+            <label><input type="radio" name="docTab" value="progress">进度</label>
+          </div>
+          <button type="button" class="copy-inline" id="copyBtn">复制源码</button>
+        </div>
+        <pre class="code-preview" id="preview"></pre>
+      </div>
+
+      <!-- 底部操作与开工口令 -->
+      <div class="folio-actions">
+        <button type="button" class="btn-primary" id="writeBtn">写入作品目录</button>
+        <div class="secondary-links">
+          <button type="button" class="text-btn" id="dlBtn">下载全部文档</button>
+          <button type="button" class="text-btn" id="resetBtn">清空重填</button>
+        </div>
+      </div>
+
+      <div class="command-box">
+        <span class="command-text" id="cmdText">新作品 &lt;作品名&gt;，开工表单已填好</span>
+        <button type="button" class="command-copy" id="copyCmdBtn">复制口令</button>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="status-box hidden" id="status"></div>
+      <p class="folio-footnote">点「写入作品目录」后选择星辰工坊项目根目录，自动建好作品文件夹并备份已有文件；其他浏览器可点「下载全部文档」手动放入。</p>
     </div>
-    <div class="toast" id="toast"></div>
-    <div class="status hidden" id="status"></div>
-    <p class="desc">「写入作品目录」：选择 <code>starforge-creator</code> 项目文件夹，自动建好 <code>works/&lt;作品名&gt;/</code>。浏览器不支持时用「下载全部」，手动放进去。然后对 AI 说：「新作品 &lt;作品名&gt;，开工表单已填好」。</p>
   </aside>
 </div>
 
 <script>
 const CORE = [
-  ['主角色', '10_捏人-主角色', '主角色全档', true],
-  ['世界书', '20_创世-世界书', '世界书四层构建', true],
-  ['配角 / NPC', '11_捏人-配角', '配角与 NPC', false],
-  ['角色列表', '12_捏人-角色列表', '多角色卡推荐', false],
-  ['文风', '23_创世-文风', '文风档案', true],
-  ['开场白', '22_创世-开场白', '开场白', true],
-  ['自检', '90_自检', '固定', true, true],
-  ['打包', '99_打包', '固定', true, true],
+  ['主角色', '10_捏人-主角色', '构建核心角色全档', true],
+  ['世界书', '20_创世-世界书', '世界观与四层地点势力', true],
+  ['配角 / NPC', '11_捏人-配角', '关键配角与阵营人物', false],
+  ['角色列表', '12_捏人-角色列表', '多角色卡推荐蓝灯索引', false],
+  ['文风', '23_创世-文风', '确定叙事质感与节奏', true],
+  ['开场白', '22_创世-开场白', '单开局或多开局开场', true],
+  ['自检', '90_自检', '固定环节', true, true],
+  ['打包', '99_打包', '固定环节', true, true],
 ];
+
 const OPT = [
-  ['女主角人设', '13_捏人-user人设', '默认不进卡（玩卡用）'],
-  ['亲密档案', '14_捏人-nsfw', '随角色档案'],
-  ['线上人设', '15_捏人-线上人设', '随角色档案'],
-  ['剧情大纲', '21_创世-剧情大纲', '世界书'],
-  ['愿景炼化（机制规则）', '24_创世-愿景炼化', '世界书'],
-  ['if 线', '25_创世-if线', '世界书（默认关闭）'],
-  ['角色访谈室', '16_捏人-访谈室', '不进卡'],
-  ['主题曲', '17_捏人-主题曲', '附件'],
-  ['小剧场', '26_创世-小剧场', '附件'],
-  ['画像提示词', '27_创世-画像', '附件'],
-  ['发布介绍', '28_创世-发布介绍', '附件'],
-  ['MVU 变量系统', 'mvu', '脚本 + 世界书 + 正则'],
-  ['状态栏（不用 MVU）', '35_状态栏', '世界书 + 正则'],
-  ['QR 快速回复', '40_QR', '附件（手动建 QR）'],
-  ['首页美化', '41_首页美化', '第一条消息 + 正则'],
+  /* [显示名, prompt键, 进卡说明, 表单副标题, 分组] */
+  ['女主角人设', '13_捏人-user人设', '默认不进卡（玩卡用）', '玩卡用的玩家人设参考', 'extra'],
+  ['亲密档案', '14_捏人-nsfw', '随角色档案', '追加进主角色的亲密偏好', 'story'],
+  ['线上人设', '15_捏人-线上人设', '随角色档案', '社交软件与聊天风格档案', 'story'],
+  ['剧情大纲', '21_创世-剧情大纲', '世界书', '章节式主线与进度追踪', 'story'],
+  ['愿景炼化（机制规则）', '24_创世-愿景炼化', '世界书', '把玩法构想写成世界规则', 'story'],
+  ['if 线', '25_创世-if线', '世界书（默认关闭）', '平行世界或分支路线设定', 'story'],
+  ['角色访谈室', '16_捏人-访谈室', '不进卡', '扮演受访角色检验人设立体度', 'extra'],
+  ['主题曲', '17_捏人-主题曲', '附件', '音乐生成提示词', 'extra'],
+  ['小剧场', '26_创世-小剧场', '附件', '一次性番外提示词', 'extra'],
+  ['画像提示词', '27_创世-画像', '附件', '角色立绘与封面生图词', 'extra'],
+  ['发布介绍', '28_创世-发布介绍', '附件', '成品卡片的发布文案', 'extra'],
+  ['MVU 变量系统', 'mvu', '脚本 + 世界书 + 正则', '类型安全变量、规则与状态栏', 'play'],
+  ['状态栏（不用 MVU）', '35_状态栏', '世界书 + 正则', '轻量文字或美化状态栏', 'play'],
+  ['QR 快速回复', '40_QR', '附件（手动建 QR）', '快捷操作按钮脚本', 'play'],
+  ['首页美化', '41_首页美化', '第一条消息 + 正则', '可交互开场选单与返回按钮', 'play'],
 ];
+
 const RULES = [
   ['生成规范', '✅（常驻，不可关）'],
-  ['女男平等', ''], ['炼金之艺-女', ''], ['炼金之艺-男', ''],
+  ['女男平等', ''],
+  ['炼金之艺-女', ''],
+  ['炼金之艺-男', ''],
   ['人称', '（{{user}} 全程第三人称时启用）'],
   ['双语对白', '（外语背景角色时可启用）'],
   ['同人特化', '（同人作品必须启用）'],
 ];
-const RULE_LABEL = { '炼金之艺-女': '炼金之艺·女（女性主权）', '炼金之艺-男': '炼金之艺·男' };
-const $ = id => document.getElementById(id);
-const KEY = 'starforge-kickoff-form-v2';
+const RULE_LABEL = {
+  '炼金之艺-女': '炼金之艺·女（女性主权）',
+  '炼金之艺-男': '炼金之艺·男',
+};
 
-function modCard(m, i, group) {
-  const [name, file, note, on, locked] = m;
-  return `<label class="mod"><input type="checkbox" data-${group}="${i}" ${on ? 'checked' : ''} ${locked ? 'disabled' : ''}>` +
-    `<span><b>${name}</b><small>${file === 'mvu' ? 'prompts/30–34' : file} · ${note}</small></span></label>`;
+const $ = id => document.getElementById(id);
+const KEY = 'starforge-kickoff-form-v3';
+const radioVal = name => document.querySelector(`input[name="${name}"]:checked`)?.value ?? '';
+const setRadio = (name, val) => {
+  const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
+  if (el) el.checked = true;
+};
+
+/* 渲染四组模块 */
+function renderModules() {
+  $('coreMods').innerHTML = CORE.map((m, i) => {
+    const [name, , sub, on, locked] = m;
+    return `<label class="mod-item"><input type="checkbox" data-core="${i}" ${on ? 'checked' : ''} ${locked ? 'disabled' : ''}>` +
+      `<span><strong>${name}</strong><small>${sub}</small></span></label>`;
+  }).join('');
+
+  const containers = { story: $('storyMods'), play: $('playMods'), extra: $('extraMods') };
+  const buckets = { story: [], play: [], extra: [] };
+  OPT.forEach((m, i) => {
+    const [name, , , sub, group] = m;
+    buckets[group].push(
+      `<label class="mod-item"><input type="checkbox" data-opt="${i}">` +
+      `<span><strong>${name}</strong><small>${sub}</small></span></label>`
+    );
+  });
+  Object.keys(containers).forEach(k => { containers[k].innerHTML = buckets[k].join(''); });
 }
-$('coreMods').innerHTML = CORE.map((m, i) => modCard(m, i, 'core')).join('');
-$('optMods').innerHTML = OPT.map((m, i) => modCard(m, i, 'opt')).join('');
+renderModules();
 
 const cell = s => (s || '').trim().replace(/\|/g, '／').replace(/\n+/g, '<br>');
 const blank = s => cell(s) || '＿＿＿＿';
 const box = b => b ? '☑' : '□';
 const tick = b => b ? '✅' : '⬜';
 const leads = () => $('leads').value.split(/[,，、\s]+/).map(s => s.trim()).filter(Boolean);
-const optOn = name => document.querySelector(`[data-opt="${OPT.findIndex(m => m[0] === name)}"]`).checked;
+const optBox = name => document.querySelector(`[data-opt="${OPT.findIndex(m => m[0] === name)}"]`);
+const optOn = name => optBox(name).checked;
 const coreBox = name => document.querySelector(`[data-core="${CORE.findIndex(m => m[0] === name)}"]`);
 const ruleOn = v => document.querySelector(`[data-group="rules"] input[value="${v}"]`).checked;
+const checkedOris = () => [...document.querySelectorAll('[data-group="orientation"] input:checked')].map(i => i.value);
 
 function placement() {
+  if (radioVal('workKind') === '独立世界书') return '无（独立世界书）';
   const L = leads();
   if (!L.length) return '未定';
-  if (L.length === 1) return $('placeSingle').value === 'desc' ? `${L[0]} → 角色描述` : `${L[0]} → 世界书绿灯`;
-  if ($('placeMulti').value === 'allwb') return `${L.join('、')} → 世界书绿灯 + 角色列表`;
+  if (L.length === 1) return radioVal('placeSingle') === 'desc' ? `${L[0]} → 角色描述` : `${L[0]} → 世界书绿灯`;
+  if (radioVal('placeMulti') === 'allwb') return `${L.join('、')} → 世界书绿灯 + 角色列表`;
   const p = $('pick').value || L[0];
   return `${p} → 角色描述；${L.filter(x => x !== p).join('、')} → 世界书绿灯 + 角色列表`;
 }
 
 function extensions() {
   const need = new Set();
-  if (optOn('MVU 变量系统')) { need.add('酒馆助手'); if ($('mvu4').checked) need.add('提示词模板（ST-Prompt-Template）'); }
-  if (optOn('状态栏（不用 MVU）') && $('sbStyle').value === '美化') need.add('酒馆助手');
+  if (optOn('MVU 变量系统')) {
+    need.add('酒馆助手');
+    if ($('mvu4').checked) need.add('提示词模板（ST-Prompt-Template）');
+  }
+  if (optOn('状态栏（不用 MVU）') && radioVal('sbStyle') === '美化') need.add('酒馆助手');
   if (optOn('首页美化')) need.add('酒馆助手');
   return [...need];
 }
@@ -332,19 +1561,20 @@ function buildConfig() {
   const work = $('workName').value.trim() || '${作品名}';
   const ext = extensions();
   const mvu = optOn('MVU 变量系统');
+  const avatarChoice = $('avatarFile').files[0] ? 'user' : radioVal('avatarMode');
   const L = [];
   L.push(`# CARD_CONFIG：${work}`, '', '> 本作品的开关与基础信息。创作思路写在 `开工表.md`，这里只放「做什么、开什么」。', '> 由开工表单生成；之后直接改本文件。', '');
   L.push('## 基础信息', '', '| 项 | 值 |', '|---|---|');
   L.push(`| 卡名（酒馆中显示） | ${cell($('cardName').value) || cell($('workName').value)} |`);
   L.push(`| 作者 | ${cell($('author').value)} |`);
   L.push(`| 版本 | ${cell($('version').value) || '0.1.0'} |`);
-  L.push(`| 头像 | ${$('avatar').value === 'user' ? '☑ 女主角提供 `头像.png`　□ 占位图（发布前替换）' : '□ 女主角提供 `头像.png`　☑ 占位图（发布前替换）'} |`);
+  L.push(`| 头像 | ${avatarChoice === 'user' ? '☑ 女主角提供 `头像.png`　□ 占位图（发布前替换）' : '□ 女主角提供 `头像.png`　☑ 占位图（发布前替换）'} |`);
   L.push(`| 需要的扩展 | ${ext.length ? ext.join('、') : '无'} |`, '');
   L.push('## 开关', '', '| 项 | 选项 | 当前 |', '|---|---|---|');
-  L.push(`| 开工表 | 完整 / 精简 / 关闭 | ${$('sheetMode').value} |`);
-  L.push(`| 人称 | 第一人称 / 第二人称 / 第三人称 / 未定 | ${$('pov').value} |`);
+  L.push(`| 开工表 | 完整 / 精简 / 关闭 | ${radioVal('sheetMode')} |`);
+  L.push(`| 人称 | 第一人称 / 第二人称 / 第三人称 / 未定 | ${radioVal('pov')} |`);
   L.push(`| 主角色入卡 | 角色描述最多放一位 | ${cell(placement())} |`);
-  L.push(`| MVU 变量更新显示 | 隐藏 / 折叠显示（启用 MVU 时才有意义） | ${mvu ? $('mvuShow').value : '隐藏'} |`, '');
+  L.push(`| MVU 变量更新显示 | 隐藏 / 折叠显示（启用 MVU 时才有意义） | ${mvu ? radioVal('mvuShow') : '隐藏'} |`, '');
   L.push('## 法则', '', '| 法则 | 文件 | 启用 |', '|---|---|---|');
   for (const [r, note] of RULES) {
     const on = r === '生成规范' || ruleOn(r);
@@ -360,32 +1590,41 @@ function buildConfig() {
       file = '`prompts/30`–`34`（MVU4 动态内容可选）';
       if (on) extra = `（MVU4 ${$('mvu4').checked ? '做' : '不做'}；MVU5 ${$('mvu5').checked ? '做' : '不做'}）`;
     }
-    if (m[1] === '35_状态栏' && on) extra = `（${$('sbStyle').value}）`;
+    if (m[1] === '35_状态栏' && on) extra = `（${radioVal('sbStyle')}）`;
     L.push(`| ${m[0]} | ${file} | ${m[2]} | ${tick(on)}${extra} |`);
   });
   return L.join('\n') + '\n';
 }
 
 function buildSheet() {
-  if ($('sheetMode').value === '关闭') return '（开工表开关为「关闭」，不生成开工表。）\n';
+  const sheetMode = radioVal('sheetMode');
+  if (sheetMode === '关闭') return '（开工表开关为「关闭」，不生成开工表。）\n';
   const work = $('workName').value.trim() || '${作品名}';
-  const kinds = [...document.querySelectorAll('[data-group="kind"] input')].map(i => [i.value, i.checked]);
-  const fan = $('source').value === '同人';
+  const kind = radioVal('workKind');
+  const fan = radioVal('source') === '同人';
   const Ls = leads();
-  const mods = [...CORE.filter((m, i) => document.querySelector(`[data-core="${i}"]`).checked && !m[4]),
-                ...OPT.filter((m, i) => document.querySelector(`[data-opt="${i}"]`).checked)]
-    .map(m => m[1] === 'mvu' ? 'MVU 30–34' : m[1]);
+  const mods = [
+    ...CORE.filter((m, i) => document.querySelector(`[data-core="${i}"]`).checked && !m[4]),
+    ...OPT.filter((m, i) => document.querySelector(`[data-opt="${i}"]`).checked),
+  ].map(m => m[1] === 'mvu' ? 'MVU 30–34' : m[1]);
   const rules = RULES.map(r => r[0]).filter(r => r !== '生成规范' && ruleOn(r));
-  const oris = [...document.querySelectorAll('[data-group="orientation"] input:checked')].map(i => i.value);
-  const core = [$('core').value.trim(), oris.length ? `性向：${oris.join('、')}` : '', $('genre').value.trim() ? `题材：${$('genre').value.trim()}` : ''].filter(Boolean).join('\n');
+  const oris = checkedOris();
+  const core = [
+    $('core').value.trim(),
+    oris.length ? `性向：${oris.join('、')}` : '',
+    $('genre').value.trim() ? `题材：${$('genre').value.trim()}` : '',
+  ].filter(Boolean).join('\n');
+  const scale = radioVal('scale');
+  const kindText = kind === '独立世界书' ? '☑ 独立世界书' : `☑ ${kind}（含世界书）`;
+
   const L = [];
-  L.push(`# 开工表：${work}`, '', `> 由开工表单生成。开关：${$('sheetMode').value}。AI 开工时只补空白处，并把自己的理解写在旁边供女主角核对。`);
+  L.push(`# 开工表：${work}`, '', `> 由开工表单生成。开关：${sheetMode}。AI 开工时只补空白处，并把自己的理解写在旁边供女主角核对。`);
   L.push('> 任务卡由 AI 在每个模块开工前追加（格式见 `templates/开工表-template.md`）。', '', '填写空白处，适用选项勾选即可；没有的内容填“无”。', '', '---', '', '## 作品总表', '');
   L.push('| 模块 | 填写项 | 填写内容 |', '|---|---|---|');
-  L.push(`| 创作定位 | 创作类型 | ${kinds.map(([v, c]) => `${box(c)} ${v}`).join('　')}　□ 其他：＿＿＿＿ |`);
+  L.push(`| 创作定位 | 作品形态 | ${kindText} |`);
   L.push(`| 创作定位 | 创作来源 | ${box(!fan)} 原创　${box(fan)} 同人；原作／参考资料：${fan ? blank($('orig').value) : '无'} |`);
   L.push(`| 创作定位 | 核心要求 | 女主角明确提出的要求：${blank(core)} |`);
-  L.push(`| 创作定位 | 规模判定 | 角色复杂度：${Ls.length ? `主角色 ${Ls.length} 位（${Ls.join('、')}）` : '＿＿＿＿'}；世界规模／层级：${$('scale').value === '未定' ? '＿＿＿＿' : $('scale').value} |`);
+  L.push(`| 创作定位 | 规模判定 | 角色复杂度：${Ls.length ? `主角色 ${Ls.length} 位（${Ls.join('、')}）` : '＿＿＿＿'}；世界规模／层级：${scale === '未定' ? '＿＿＿＿' : scale} |`);
   L.push(`| 创作定位 | 模板与规范 | 需要调用的（创世/捏人）模板：${mods.join('、') || '＿＿＿＿'}；写作（法则/知识库）规范：${['生成规范', ...rules].join('、')} |`);
   L.push(`| 规范调用 | 适用准则 | ${box(ruleOn('炼金之艺-女') || ruleOn('炼金之艺-男'))} 炼金之艺　${box(ruleOn('炼金之艺-女'))} 女性主权　${box(ruleOn('女男平等'))} 女男平等；具体适用要求：＿＿＿＿ |`);
   L.push(`| 规范调用 | 女性凝视 | ${cell($('gaze').value) ? cell($('gaze').value) : '如何体现女性主体性：＿＿＿＿；需要避免的客体化与刻板印象：＿＿＿＿'} |`);
@@ -405,7 +1644,7 @@ function buildProgress() {
   return L.join('\n') + '\n';
 }
 
-/* 作品名就是目录名，不能含 Windows 路径非法字符 */
+/* 作品名合法性校验 */
 function validateName() {
   const v = $('workName').value.trim();
   const msg = !v ? '请先填作品名'
@@ -419,7 +1658,7 @@ function validateName() {
 
 function files() {
   const out = [['CARD_CONFIG.md', buildConfig()], ['进度.md', buildProgress()]];
-  if ($('sheetMode').value !== '关闭') out.splice(1, 0, ['开工表.md', buildSheet()]);
+  if (radioVal('sheetMode') !== '关闭') out.splice(1, 0, ['开工表.md', buildSheet()]);
   return out;
 }
 
@@ -450,12 +1689,13 @@ async function readText(dir, name) { return (await (await dir.getFileHandle(name
 async function writeToProject() {
   if (!validateName()) { $('workName').focus(); return; }
   if (!window.showDirectoryPicker) {
-    showStatus('failure', '这个浏览器不支持直接写入文件夹（需要 Chrome 或 Edge）。请用「下载全部」，再手动放进 works/<作品名>/。');
+    showStatus('failure', '当前浏览器不支持直接写入文件夹（需要 Chrome 或 Edge）。请点「下载全部文档」，再手动放进 works/<作品名>/。');
     return;
   }
   let root;
   try { root = await showDirectoryPicker({ mode: 'readwrite' }); }
   catch (e) { if (e.name !== 'AbortError') showStatus('failure', '没能打开文件夹：' + e.message); return; }
+
   let works;
   if (root.name === 'works') works = root;
   else if (await exists(root, 'works', 'dir') || await exists(root, 'AGENTS.md')) works = await root.getDirectoryHandle('works', { create: true });
@@ -491,87 +1731,328 @@ async function writeToProject() {
       if (img.type !== 'image/png') kept.push('头像不是 PNG，未复制');
       else { await writeFile(dir, '头像.png', img); done.push('复制头像 → 头像.png'); }
     }
-    showStatus('success', `已写入 works/${name}/。对 AI 说：「新作品 ${name}，开工表单已填好」。`, [...done, ...kept]);
+    showStatus('success', `已写入 works/${name}/，复制下方口令交给宙之花即可开工。`, [...done, ...kept]);
   } catch (e) {
     showStatus('failure', '写入中断：' + e.message + (done.length ? '。已经完成的部分：' : ''), done);
   }
 }
 
-let tab = 'config';
+/* 头像实时预览（拖拽 + 点选） */
+let avatarUrl = '';
+const defaultThumbSvg = $('avatarThumb').innerHTML;
+const defaultFolioSvg = $('folioAvatar').innerHTML;
+
+function setAvatarFile(file) {
+  if (avatarUrl) { URL.revokeObjectURL(avatarUrl); avatarUrl = ''; }
+  if (!file) {
+    $('avatarFile').value = '';
+    $('avatarThumb').innerHTML = defaultThumbSvg;
+    $('folioAvatar').innerHTML = defaultFolioSvg;
+    $('avatarTitle').textContent = '选择或拖入 PNG 封面';
+    $('avatarSub').textContent = '写入作品目录时自动保存为 头像.png，也可以留空改日再放';
+    $('avatarClear').classList.add('hidden');
+    sync();
+    return;
+  }
+  if (file.type !== 'image/png') {
+    toast('请选择 PNG 格式的封面图片');
+    return;
+  }
+  avatarUrl = URL.createObjectURL(file);
+  $('avatarThumb').innerHTML = `<img src="${avatarUrl}" alt="封面预览">`;
+  $('folioAvatar').innerHTML = `<img src="${avatarUrl}" alt="卷宗封面">`;
+  $('avatarTitle').textContent = file.name;
+  $('avatarSub').textContent = `${Math.round(file.size / 1024)} KB · 写入目录时将保存为 头像.png`;
+  $('avatarClear').classList.remove('hidden');
+  setRadio('avatarMode', 'user');
+  sync();
+}
+
+$('avatarFile').addEventListener('change', e => setAvatarFile(e.target.files[0] || null));
+$('avatarClear').addEventListener('click', () => setAvatarFile(null));
+const dropZone = $('avatarDrop');
+['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragover'); }));
+['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('dragover'); }));
+dropZone.addEventListener('drop', e => {
+  const f = e.dataTransfer?.files?.[0];
+  if (!f) return;
+  const dt = new DataTransfer();
+  dt.items.add(f);
+  $('avatarFile').files = dt.files;
+  setAvatarFile(f);
+});
+
+/* 作品形态联动 */
+function applyWorkKind(kind) {
+  if (kind === '多角色群像卡') {
+    coreBox('主角色').checked = true;
+    coreBox('世界书').checked = true;
+    coreBox('开场白').checked = true;
+    coreBox('角色列表').checked = true;
+    setRadio('placeMulti', 'allwb');
+  } else if (kind === '世界观剧情卡') {
+    coreBox('主角色').checked = true;
+    coreBox('世界书').checked = true;
+    coreBox('配角 / NPC').checked = true;
+    coreBox('角色列表').checked = true;
+    coreBox('开场白').checked = true;
+    if (radioVal('scale') === '未定') setRadio('scale', '大');
+  } else if (kind === '独立世界书') {
+    coreBox('主角色').checked = false;
+    coreBox('开场白').checked = false;
+    coreBox('世界书').checked = true;
+  } else {
+    coreBox('主角色').checked = true;
+    coreBox('世界书').checked = true;
+    coreBox('开场白').checked = true;
+  }
+}
+
+document.querySelectorAll('input[name="workKind"]').forEach(el => {
+  el.addEventListener('change', () => { applyWorkKind(el.value); sync(); });
+});
+
+/* 快捷开局方案（不覆盖用户已手填的文字字段） */
+const PRESETS = {
+  solo: {
+    kind: '单人角色卡', source: '原创', scale: '小',
+    core: ['主角色', '世界书', '文风', '开场白'],
+    opt: [],
+  },
+  ensemble: {
+    kind: '多角色群像卡', source: '原创', scale: '大',
+    core: ['主角色', '世界书', '配角 / NPC', '角色列表', '文风', '开场白'],
+    opt: ['首页美化'],
+  },
+  fanfic: {
+    kind: '世界观剧情卡', source: '同人', scale: '中',
+    core: ['主角色', '世界书', '配角 / NPC', '角色列表', '文风', '开场白'],
+    opt: ['剧情大纲'],
+  },
+  mvu: {
+    kind: '多角色群像卡', source: '原创', scale: '中',
+    core: ['主角色', '世界书', '配角 / NPC', '角色列表', '文风', '开场白'],
+    opt: ['MVU 变量系统', '首页美化'],
+  },
+};
+
+document.querySelectorAll('.preset-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset];
+    if (!p) return;
+    document.querySelectorAll('.preset-pill').forEach(x => x.classList.toggle('active', x === btn));
+    setRadio('workKind', p.kind);
+    setRadio('source', p.source);
+    setRadio('scale', p.scale);
+    $('ruleFan').checked = p.source === '同人';
+    CORE.forEach((m, i) => { if (!m[4]) document.querySelector(`[data-core="${i}"]`).checked = p.core.includes(m[0]); });
+    OPT.forEach((m, i) => { document.querySelector(`[data-opt="${i}"]`).checked = p.opt.includes(m[0]); });
+    sync();
+    toast(`已套用「${btn.textContent}」推荐配置`);
+  });
+});
+
+/* 同步界面与右侧卷宗 */
 function sync() {
+  const kind = radioVal('workKind');
+  const isWbOnly = kind === '独立世界书';
   const L = leads();
-  $('origWrap').classList.toggle('hidden', $('source').value !== '同人');
-  $('placeOne').classList.toggle('hidden', L.length > 1);
-  $('placeMany').classList.toggle('hidden', L.length <= 1);
-  $('pickWrap').classList.toggle('hidden', $('placeMulti').value !== 'onedesc');
-  const cur = $('pick').value;
-  $('pick').innerHTML = L.map(n => `<option ${n === cur ? 'selected' : ''}>${n.replace(/</g, '&lt;')}</option>`).join('');
+
+  $('origWrap').classList.toggle('hidden', radioVal('source') !== '同人');
+  $('leadBlock').classList.toggle('hidden', isWbOnly);
+  $('placeOne').classList.toggle('hidden', isWbOnly || L.length > 1);
+  $('placeMany').classList.toggle('hidden', isWbOnly || L.length <= 1);
+  $('pickWrap').classList.toggle('hidden', radioVal('placeMulti') !== 'onedesc');
+
+  const curPick = $('pick').value;
+  $('pick').innerHTML = L.map(n => `<option ${n === curPick ? 'selected' : ''}>${n.replace(/</g, '&lt;')}</option>`).join('');
+
   $('mvuSub').classList.toggle('hidden', !optOn('MVU 变量系统'));
   $('sbSub').classList.toggle('hidden', !optOn('状态栏（不用 MVU）'));
+
   const ext = extensions();
   $('extNotice').classList.toggle('hidden', !ext.length);
-  $('extNotice').textContent = `玩家需要安装：${ext.join('、')}。导入卡时要允许运行卡内脚本。`;
-  $('avatarFileWrap').classList.toggle('hidden', $('avatar').value !== 'user');
+  $('extNotice').textContent = `玩家需安装：${ext.join('、')}，导入时请允许运行卡内脚本。`;
+
   if ($('workName').getAttribute('aria-invalid') === 'true') validateName();
-  $('preview').textContent = tab === 'config' ? buildConfig() : tab === 'sheet' ? buildSheet() : buildProgress();
+
+  /* 更新右侧立项卷宗 */
+  const work = $('workName').value.trim();
+  const displayTitle = $('cardName').value.trim() || work || '未命名作品';
+  const ver = $('version').value.trim() || '0.1.0';
+  $('sumTitle').textContent = displayTitle;
+  $('sumSub').textContent = `${kind} · ${radioVal('source')} · v${ver}`;
+
+  const oris = checkedOris();
+  const genre = $('genre').value.trim();
+  const oriGenre = [oris.join(' / '), genre].filter(Boolean).join(' · ') || '未定';
+  $('sumOriGenre').textContent = oriGenre;
+
+  const scaleLabel = { 未定: '规模未定', 小: '小场景', 中: '一座城', 大: '大世界' }[radioVal('scale')] || '未定';
+  const povVal = radioVal('pov');
+  $('sumScalePov').textContent = `${scaleLabel} · ${povVal === '未定' ? '人称未定' : povVal}`;
+
+  $('sumLeads').textContent = placement();
+  $('sumAuthor').textContent = $('author').value.trim() || '未署名';
+
+  const RULE_SHORT = { '炼金之艺-女': '炼金之艺·女', '炼金之艺-男': '炼金之艺·男' };
+  const activeRules = RULES.map(r => r[0]).filter(r => r === '生成规范' || ruleOn(r)).map(r => RULE_SHORT[r] || r);
+  $('sumRules').textContent = `${activeRules.length} 项（${activeRules.slice(0, 4).join('、')}${activeRules.length > 4 ? '等' : ''}）`;
+
+  const activeCore = CORE.filter((m, i) => document.querySelector(`[data-core="${i}"]`).checked && !m[4]).map(m => m[0]);
+  $('sumCore').textContent = activeCore.length ? activeCore.join('、') : '仅自检与打包';
+
+  const activeOpt = OPT.filter((m, i) => document.querySelector(`[data-opt="${i}"]`).checked).map(m => m[0]);
+  $('sumOpt').textContent = activeOpt.length ? `${activeOpt.length} 项（${activeOpt.slice(0, 3).join('、')}${activeOpt.length > 3 ? '等' : ''}）` : '暂未勾选';
+
+  /* 切换卷宗视图 / 源码视图 */
+  const isSource = radioVal('folioView') === 'source';
+  $('viewSummary').classList.toggle('hidden', isSource);
+  $('viewSource').classList.toggle('hidden', !isSource);
+
+  const docTab = radioVal('docTab');
+  $('preview').textContent = docTab === 'config' ? buildConfig() : docTab === 'sheet' ? buildSheet() : buildProgress();
+
+  $('cmdText').textContent = `新作品 ${work || '<作品名>'}，开工表单已填好`;
   save();
 }
 
-/* 同人自动启用同人特化；多位主角色自动勾角色列表 */
-$('source').addEventListener('change', () => { if ($('source').value === '同人') $('ruleFan').checked = true; });
-$('leads').addEventListener('change', () => { if (leads().length > 1) coreBox('角色列表').checked = true; sync(); });
+/* 同人自动启同人特化；多主角色自动勾角色列表 */
+document.querySelectorAll('input[name="source"]').forEach(el => {
+  el.addEventListener('change', () => { if (el.value === '同人') $('ruleFan').checked = true; });
+});
+$('leads').addEventListener('change', () => {
+  if (leads().length > 1) coreBox('角色列表').checked = true;
+  sync();
+});
 
-function fields() { return [...document.querySelectorAll('input, select, textarea')].filter(e => !e.disabled && e.type !== 'file'); }
+/* 按键名持久化草稿（改布局不再错位） */
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(fields().map(e => e.type === 'checkbox' ? e.checked : e.value))); } catch (e) {}
+  try {
+    const state = {
+      text: {},
+      radios: {},
+      checks: {},
+      oris: checkedOris(),
+      rules: RULES.map(r => r[0]).filter(r => r !== '生成规范' && ruleOn(r)),
+      core: CORE.map((m, i) => document.querySelector(`[data-core="${i}"]`).checked),
+      opt: OPT.map((m, i) => document.querySelector(`[data-opt="${i}"]`).checked),
+    };
+    ['workName', 'cardName', 'author', 'version', 'genre', 'orig', 'core', 'gaze', 'leads', 'pick'].forEach(id => {
+      state.text[id] = $(id).value;
+    });
+    ['avatarMode', 'workKind', 'source', 'pov', 'scale', 'placeSingle', 'placeMulti', 'mvuShow', 'sbStyle', 'sheetMode'].forEach(name => {
+      state.radios[name] = radioVal(name);
+    });
+    ['mvu4', 'mvu5'].forEach(id => { state.checks[id] = $(id).checked; });
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch (e) {}
 }
+
 function load() {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (!v) return;
-    const f = fields();
-    /* 先恢复主角色名单，生成下拉选项后再恢复其余字段 */
-    $('leads').value = v[f.indexOf($('leads'))] ?? '';
+    const state = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!state) return;
+    if (state.text) {
+      Object.entries(state.text).forEach(([id, val]) => {
+        if ($(id) && id !== 'pick') $(id).value = val ?? '';
+      });
+    }
+    if (state.radios) {
+      Object.entries(state.radios).forEach(([name, val]) => setRadio(name, val));
+    }
+    if (Array.isArray(state.oris)) {
+      document.querySelectorAll('[data-group="orientation"] input').forEach(el => {
+        el.checked = state.oris.includes(el.value);
+      });
+    }
+    if (Array.isArray(state.rules)) {
+      document.querySelectorAll('[data-group="rules"] input:not(:disabled)').forEach(el => {
+        el.checked = state.rules.includes(el.value);
+      });
+    }
+    if (Array.isArray(state.core)) {
+      state.core.forEach((on, i) => {
+        const el = document.querySelector(`[data-core="${i}"]`);
+        if (el && !el.disabled) el.checked = !!on;
+      });
+    }
+    if (Array.isArray(state.opt)) {
+      state.opt.forEach((on, i) => {
+        const el = document.querySelector(`[data-opt="${i}"]`);
+        if (el) el.checked = !!on;
+      });
+    }
+    if (state.checks) {
+      Object.entries(state.checks).forEach(([id, val]) => { if ($(id)) $(id).checked = !!val; });
+    }
     sync();
-    f.forEach((e, i) => { if (v[i] === undefined) return; e.type === 'checkbox' ? (e.checked = v[i]) : (e.value = v[i]); });
+    if (state.text?.pick) $('pick').value = state.text.pick;
   } catch (e) {}
 }
 
 document.addEventListener('input', sync);
 document.addEventListener('change', sync);
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-  tab = b.dataset.tab;
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  sync();
-}));
-function toast(t) { $('toast').textContent = t; setTimeout(() => { $('toast').textContent = ''; }, 2000); }
+
+let toastTimer = null;
+function toast(t) {
+  $('toast').textContent = t;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 2400);
+}
+
 $('copyBtn').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('preview').textContent); toast('已复制'); }
+  try { await navigator.clipboard.writeText($('preview').textContent); toast('已复制当前文档源码'); }
   catch (e) { toast('复制失败，请手动选中复制'); }
 });
+
+$('copyCmdBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('cmdText').textContent); toast('已复制开工口令'); }
+  catch (e) { toast('复制失败，请手动选中复制'); }
+});
+
 $('dlBtn').addEventListener('click', () => {
   if (!validateName()) { $('workName').focus(); return; }
   for (const [name, text] of files()) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
-    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
   }
-  toast('已下载，放进 works/<作品名>/');
+  toast('已下载全部文档，请放进 works/<作品名>/');
 });
-$('writeBtn').addEventListener('click', () => { writeToProject(); });
+
+$('writeBtn').addEventListener('click', () => writeToProject());
+
 $('resetBtn').addEventListener('click', () => {
-  if (!confirm('清空所有填写内容？')) return;
+  if (!confirm('清空当前填写的所有草稿内容？')) return;
   try { localStorage.removeItem(KEY); } catch (e) {}
   location.reload();
 });
-$('themeBtn').addEventListener('click', () => {
+
+/* 深浅主题切换（象牙鎏金 <-> 星夜深色） */
+function isDarkNow() {
   const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
+  return root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function updateThemeLabel() {
+  $('themeLabel').textContent = isDarkNow() ? '象牙浅色' : '星夜深色';
+}
+$('themeBtn').addEventListener('click', () => {
+  document.documentElement.dataset.theme = isDarkNow() ? 'light' : 'dark';
+  updateThemeLabel();
 });
+
+/* 顶栏滚动分隔状态 */
+const masthead = $('masthead');
+function onScroll() { masthead.classList.toggle('scrolled', window.scrollY > 12); }
+window.addEventListener('scroll', onScroll, { passive: true });
 
 load();
 sync();
+updateThemeLabel();
+onScroll();
 </script>
 </body>
 </html>
