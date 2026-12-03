@@ -591,9 +591,9 @@ input[aria-invalid="true"] {
   margin: 0;
 }
 
-/* 模块分组：清爽双列勾选行（零嵌套卡片牢笼） */
+/* 模块分组：核心主干直展，其余三组默认收起 */
 .mod-group {
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 .mod-group:last-child { margin-bottom: 0; }
 .mod-group-head {
@@ -612,6 +612,54 @@ input[aria-invalid="true"] {
   font-size: var(--text-sm);
   color: var(--ink-muted);
 }
+
+details.mod-fold {
+  border-top: 1px solid var(--gold-line);
+  padding: 14px 0;
+}
+details.mod-fold:last-of-type {
+  border-bottom: 1px solid var(--gold-line);
+}
+details.mod-fold > summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+details.mod-fold > summary::-webkit-details-marker { display: none; }
+.fold-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+.fold-arrow {
+  color: var(--gold);
+  font-size: var(--text-sm);
+  display: inline-block;
+  transition: transform 180ms var(--ease);
+}
+details.mod-fold[open] .fold-arrow { transform: rotate(90deg); }
+.fold-meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.fold-meta.has-sel {
+  color: var(--gold);
+  font-weight: 500;
+}
+.fold-body {
+  padding-top: 14px;
+}
+textarea.tall { min-height: 112px; }
 .mod-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1233,6 +1281,11 @@ pre.code-preview {
       </div>
 
       <div class="field">
+        <label class="field-label" for="idea">创作思路 <span class="field-hint">这是个什么样的卡、怎样的角色、世界观与剧情构思</span></label>
+        <textarea id="idea" class="tall" placeholder="例如：古风江湖多角色动态世界卡，主角是隐藏身份下山历练的师门小师姑；核心围绕三卷失窃密册与七坛奇酒展开，既能走权谋悬疑主线，也能和各路人物日常互动……"></textarea>
+      </div>
+
+      <div class="field">
         <label class="field-label" for="core">核心要求 <span class="field-hint">最想获得的体验、必写亮点或雷区</span></label>
         <textarea id="core" placeholder="例如：慢热的双向暗恋；他藏着双重身份；不要强制爱"></textarea>
       </div>
@@ -1306,57 +1359,63 @@ pre.code-preview {
         <div class="mod-grid" id="coreMods"></div>
       </div>
 
-      <div class="mod-group">
-        <div class="mod-group-head">
-          <h3>剧情与人设深化</h3>
-          <span>丰富角色层次与分支走向</span>
+      <details class="mod-fold" id="foldStory">
+        <summary>
+          <span class="fold-title"><span class="fold-arrow" aria-hidden="true">▸</span>剧情与人设深化</span>
+          <span class="fold-meta" id="metaStory">丰富角色层次与分支走向</span>
+        </summary>
+        <div class="fold-body">
+          <div class="mod-grid" id="storyMods"></div>
         </div>
-        <div class="mod-grid" id="storyMods"></div>
-      </div>
+      </details>
 
-      <div class="mod-group">
-        <div class="mod-group-head">
-          <h3>互动与界面玩法</h3>
-          <span>状态面板、动态变量与交互首页</span>
-        </div>
-        <div class="mod-grid" id="playMods"></div>
+      <details class="mod-fold" id="foldPlay">
+        <summary>
+          <span class="fold-title"><span class="fold-arrow" aria-hidden="true">▸</span>互动与界面玩法</span>
+          <span class="fold-meta" id="metaPlay">状态面板、动态变量与交互首页</span>
+        </summary>
+        <div class="fold-body">
+          <div class="mod-grid" id="playMods"></div>
 
-        <div class="sub-drawer hidden" id="mvuSub">
-          <div class="field">
-            <span class="field-label">MVU 配套选项</span>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" id="mvu4">EJS 动态人设与剧情指令</label>
-              <label class="chip"><input type="checkbox" id="mvu5" checked>MVU 美化状态栏</label>
+          <div class="sub-drawer hidden" id="mvuSub">
+            <div class="field">
+              <span class="field-label">MVU 配套选项</span>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" id="mvu4">EJS 动态人设与剧情指令</label>
+                <label class="chip"><input type="checkbox" id="mvu5" checked>MVU 美化状态栏</label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">聊天中变量更新展示</span>
+              <div class="segmented" role="radiogroup" aria-label="聊天中变量更新展示">
+                <label><input type="radio" name="mvuShow" value="隐藏" checked>完全隐藏</label>
+                <label><input type="radio" name="mvuShow" value="折叠显示">折叠展示变动</label>
+              </div>
             </div>
           </div>
-          <div class="field">
-            <span class="field-label">聊天中变量更新展示</span>
-            <div class="segmented" role="radiogroup" aria-label="聊天中变量更新展示">
-              <label><input type="radio" name="mvuShow" value="隐藏" checked>完全隐藏</label>
-              <label><input type="radio" name="mvuShow" value="折叠显示">折叠展示变动</label>
+
+          <div class="sub-drawer hidden" id="sbSub">
+            <div class="field">
+              <span class="field-label">非 MVU 状态栏形式</span>
+              <div class="segmented" role="radiogroup" aria-label="非 MVU 状态栏形式">
+                <label><input type="radio" name="sbStyle" value="未定" checked>未定</label>
+                <label><input type="radio" name="sbStyle" value="纯文字">纯文字</label>
+                <label><input type="radio" name="sbStyle" value="美化">HTML 美化</label>
+              </div>
             </div>
           </div>
         </div>
+      </details>
 
-        <div class="sub-drawer hidden" id="sbSub">
-          <div class="field">
-            <span class="field-label">非 MVU 状态栏形式</span>
-            <div class="segmented" role="radiogroup" aria-label="非 MVU 状态栏形式">
-              <label><input type="radio" name="sbStyle" value="未定" checked>未定</label>
-              <label><input type="radio" name="sbStyle" value="纯文字">纯文字</label>
-              <label><input type="radio" name="sbStyle" value="美化">HTML 美化</label>
-            </div>
-          </div>
+      <details class="mod-fold" id="foldExtra">
+        <summary>
+          <span class="fold-title"><span class="fold-arrow" aria-hidden="true">▸</span>周边与发布附件</span>
+          <span class="fold-meta" id="metaExtra">生成到附件目录，不直接写入角色卡</span>
+        </summary>
+        <div class="fold-body">
+          <div class="mod-grid" id="extraMods"></div>
         </div>
-      </div>
-
-      <div class="mod-group">
-        <div class="mod-group-head">
-          <h3>周边与发布附件</h3>
-          <span>生成到附件目录，不直接写入角色卡</span>
-        </div>
-        <div class="mod-grid" id="extraMods"></div>
-      </div>
+      </details>
 
       <details class="prefs">
         <summary>工作流偏好（开工表详细度）</summary>
@@ -1623,6 +1682,7 @@ function buildSheet() {
   L.push('| 模块 | 填写项 | 填写内容 |', '|---|---|---|');
   L.push(`| 创作定位 | 作品形态 | ${kindText} |`);
   L.push(`| 创作定位 | 创作来源 | ${box(!fan)} 原创　${box(fan)} 同人；原作／参考资料：${fan ? blank($('orig').value) : '无'} |`);
+  L.push(`| 创作定位 | 创作思路 | ${blank($('idea').value)} |`);
   L.push(`| 创作定位 | 核心要求 | 女主角明确提出的要求：${blank(core)} |`);
   L.push(`| 创作定位 | 规模判定 | 角色复杂度：${Ls.length ? `主角色 ${Ls.length} 位（${Ls.join('、')}）` : '＿＿＿＿'}；世界规模／层级：${scale === '未定' ? '＿＿＿＿' : scale} |`);
   L.push(`| 创作定位 | 模板与规范 | 需要调用的（创世/捏人）模板：${mods.join('、') || '＿＿＿＿'}；写作（法则/知识库）规范：${['生成规范', ...rules].join('、')} |`);
@@ -1905,6 +1965,19 @@ function sync() {
   const activeOpt = OPT.filter((m, i) => document.querySelector(`[data-opt="${i}"]`).checked).map(m => m[0]);
   $('sumOpt').textContent = activeOpt.length ? `${activeOpt.length} 项（${activeOpt.slice(0, 3).join('、')}${activeOpt.length > 3 ? '等' : ''}）` : '暂未勾选';
 
+  /* 更新三组折叠模块的已选计数摘要 */
+  const foldMetaCfg = [
+    ['story', 'metaStory', '丰富角色层次与分支走向'],
+    ['play', 'metaPlay', '状态面板、动态变量与交互首页'],
+    ['extra', 'metaExtra', '生成到附件目录，不直接写入角色卡'],
+  ];
+  for (const [grp, metaId, fallback] of foldMetaCfg) {
+    const picked = OPT.filter((m, i) => m[4] === grp && document.querySelector(`[data-opt="${i}"]`).checked).map(m => m[0]);
+    const el = $(metaId);
+    el.textContent = picked.length ? `已选 ${picked.length} 项：${picked.join('、')}` : fallback;
+    el.classList.toggle('has-sel', picked.length > 0);
+  }
+
   /* 切换卷宗视图 / 源码视图 */
   const isSource = radioVal('folioView') === 'source';
   $('viewSummary').classList.toggle('hidden', isSource);
@@ -1938,7 +2011,7 @@ function save() {
       core: CORE.map((m, i) => document.querySelector(`[data-core="${i}"]`).checked),
       opt: OPT.map((m, i) => document.querySelector(`[data-opt="${i}"]`).checked),
     };
-    ['workName', 'cardName', 'author', 'version', 'genre', 'orig', 'core', 'gaze', 'leads', 'pick'].forEach(id => {
+    ['workName', 'cardName', 'author', 'version', 'genre', 'orig', 'idea', 'core', 'gaze', 'leads', 'pick'].forEach(id => {
       state.text[id] = $(id).value;
     });
     ['avatarMode', 'workKind', 'source', 'pov', 'scale', 'placeSingle', 'placeMulti', 'mvuShow', 'sbStyle', 'sheetMode'].forEach(name => {
