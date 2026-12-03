@@ -8,7 +8,7 @@
       - insert: insert new items into an object or array (using `-` as array index intends appending to the end)
       - remove
       - move
-    - don't update field names starts with `_` as they are readonly, such as `_变量`
+    - Do not target fields whose names start with `_` or `$`. When updating an existing object, use paths to its public fields so that script-managed values are preserved.
   format: |-
     <UpdateVariable>
     <Analysis>$(IN ENGLISH, no more than 80 words)

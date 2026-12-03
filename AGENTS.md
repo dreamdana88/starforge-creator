@@ -107,8 +107,7 @@ MVU 模块按 30 → 31 → 32 →（33）→ 34 顺序做，前置未完成时�
 | `references/正则.md` | 正则扩展字段、替换变量、作用范围 | `35_状态栏`、需要自定义正则时 |
 | `references/高级美化.md` | 状态栏的前端交互扩展（triggerSlash、QR 联动） | `34_MVU5-状态栏`、`35_状态栏` 做交互时、`41_首页美化` |
 | `references/QR与STscript.md` | 快速回复按钮与 STscript 语法、常见模式 | `40_QR`、前端按钮要调用 QR 时 |
-| `references/MVU.md` | MVU Zod 系统概览（预设版） | `30`–`34` |
-| `references/MVU-现行规则.md` | 酒馆助手的现行 MVU 规则，与 `MVU.md` 冲突时以它为准 | `30`–`34` |
+| `references/MVU.md` | MVU Zod 4 现行规范、字段前缀、五种更新操作与脚本/事件 API 速查 | `30`–`34` |
 
 
 ### 硬边界
