@@ -1678,7 +1678,12 @@ function buildSheet() {
 
   const L = [];
   L.push(`# 开工表：${work}`, '', `> 由开工表单生成。开关：${sheetMode}。AI 开工时只补空白处，并把自己的理解写在旁边供女主角核对。`);
-  L.push('> 任务卡由 AI 在每个模块开工前追加（格式见 `templates/开工表-template.md`）。', '', '填写空白处，适用选项勾选即可；没有的内容填“无”。', '', '---', '', '## 作品总表', '');
+  L.push(
+    sheetMode === '完整'
+      ? '> 任务卡由 AI 在每个模块开工前追加（格式见 `templates/开工表-template.md`）。'
+      : '> 精简模式：仅保留作品总表，不追加任务卡（待确认问题在对话中沟通）。',
+    '', '填写空白处，适用选项勾选即可；没有的内容填“无”。', '', '---', '', '## 作品总表', ''
+  );
   L.push('| 模块 | 填写项 | 填写内容 |', '|---|---|---|');
   L.push(`| 创作定位 | 作品形态 | ${kindText} |`);
   L.push(`| 创作定位 | 创作来源 | ${box(!fan)} 原创　${box(fan)} 同人；原作／参考资料：${fan ? blank($('orig').value) : '无'} |`);
@@ -1693,11 +1698,22 @@ function buildSheet() {
 
 function buildProgress() {
   const work = $('workName').value.trim() || '${作品名}';
+  const sheetClosed = radioVal('sheetMode') === '关闭';
   const L = [];
-  L.push(`# 进度：${work}`, '', '> 每完成一步就更新本文件。新会话接手时，先读这里，再读 `开工表.md`。', '', '## 当前', '');
+  L.push(
+    `# 进度：${work}`, '',
+    sheetClosed
+      ? '> 每完成一步就更新本文件。新会话接手时，先读这里，再读 `CARD_CONFIG.md`（本作品已关闭开工表）。'
+      : '> 每完成一步就更新本文件。新会话接手时，先读这里，再读 `CARD_CONFIG.md` 和 `开工表.md`。',
+    '', '## 当前', ''
+  );
   L.push('- 下一步：00 开工（核对开工表单，进入必停点 ① 澄清）', '- 等待女主角：无', '', '## 模块', '');
   L.push('| 模块 | 状态 | 产物 | 备注 |', '|---|---|---|---|');
-  L.push('| 00 开工 | 🟡 | `CARD_CONFIG.md`、`开工表.md` | 开工表单已填，待 AI 核对 |');
+  L.push(
+    sheetClosed
+      ? '| 00 开工 | 🟡 | `CARD_CONFIG.md` | 开工表单已填，待 AI 核对（已关闭开工表） |'
+      : '| 00 开工 | 🟡 | `CARD_CONFIG.md`、`开工表.md` | 开工表单已填，待 AI 核对 |'
+  );
   CORE.forEach((m, i) => { if (document.querySelector(`[data-core="${i}"]`).checked && !m[4]) L.push(`| ${m[1].replace('_', ' ')} | ⬜ | | |`); });
   OPT.forEach((m, i) => { if (document.querySelector(`[data-opt="${i}"]`).checked) L.push(`| ${m[1] === 'mvu' ? '30–34 MVU' : m[1].replace('_', ' ')} | ⬜ | | |`); });
   L.push('| 90 自检 | ⬜ | | |', '| 99 打包 | ⬜ | | |', '', '状态：⬜ 未开始 / 🟡 进行中（停在必停点时写明在等什么）/ ✅ 完成 / ➖ 不做', '', '## 打包记录', '', '| 版本 | 日期 | 说明 |', '|---|---|---|');

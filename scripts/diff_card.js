@@ -34,6 +34,15 @@ const norm = v => {
   if (typeof v === 'string') v = v.replace(/\r\n/g, '\n').replace(/\s+$/, '');
   return v === undefined || v === '' ? null : v;
 };
+const canonical = v => {
+  if (Array.isArray(v)) return v.map(canonical);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const k of Object.keys(v).sort()) out[k] = canonical(v[k]);
+    return out;
+  }
+  return v;
+};
 const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 const show = v => {
   const s = typeof v === 'string' ? v : JSON.stringify(v);
@@ -64,6 +73,9 @@ if (noteA?.prompt || noteB?.prompt) {
 const ga = A.alternate_greetings || [], gb = B.alternate_greetings || [];
 cmp('备选开场白数量', ga.length, gb.length);
 ga.forEach((g, i) => cmp(`备选开场白 [${i + 1}]`, g, gb[i]));
+const gga = A.group_only_greetings || [], ggb = B.group_only_greetings || [];
+cmp('群聊开场白数量', gga.length, ggb.length);
+gga.forEach((g, i) => cmp(`群聊开场白 [${i + 1}]`, g, ggb[i]));
 
 const entryView = e => {
   const x = e.extensions || {};
@@ -146,11 +158,30 @@ const scriptView = s => ({
   启用: !!s.enabled, 内容: s.content, 介绍: s.info,
   按钮启用: s.button?.enabled !== false,
   按钮列表: (s.button?.buttons ?? []).map(b => ({ 名称: b.name, 可见: b.visible !== false })),
+  数据: canonical(s.data ?? {}),
 });
 const sa = A.extensions?.tavern_helper?.scripts || [], sb = B.extensions?.tavern_helper?.scripts || [];
 cmpOrdered('酒馆助手脚本', sa, sb, 'name', scriptView);
+cmp('酒馆助手变量', canonical(A.extensions?.tavern_helper?.variables ?? {}), canonical(B.extensions?.tavern_helper?.variables ?? {}));
 
-if (!diffs.length) console.log('✓ 两张卡的已比对字段一致（角色设定、开场白、世界书、正则、酒馆助手脚本）');
+const KNOWN_EXT_KEYS = new Set(['regex_scripts', 'tavern_helper', 'world', 'talkativeness', 'fav', 'depth_prompt']);
+const isNonEmptyExt = v => {
+  if (v == null || v === '') return false;
+  if (Array.isArray(v)) return v.length > 0;
+  if (typeof v === 'object') return Object.keys(v).length > 0;
+  return true;
+};
+const extraExtKeys = new Set([
+  ...Object.keys(A.extensions || {}).filter(k => !KNOWN_EXT_KEYS.has(k)),
+  ...Object.keys(B.extensions || {}).filter(k => !KNOWN_EXT_KEYS.has(k)),
+]);
+for (const k of [...extraExtKeys].sort()) {
+  const va = A.extensions?.[k], vb = B.extensions?.[k];
+  if (!isNonEmptyExt(va) && !isNonEmptyExt(vb)) continue;
+  cmp(`扩展字段.${k}`, canonical(va ?? null), canonical(vb ?? null));
+}
+
+if (!diffs.length) console.log('✓ 两张卡的已比对字段一致（角色设定、开场白、群聊开场白、世界书、正则、酒馆助手脚本与变量）');
 else {
   console.log(`共 ${diffs.length} 处不同：`);
   diffs.forEach(d => console.log('- ' + d));

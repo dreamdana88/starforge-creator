@@ -166,12 +166,29 @@ const POS_MAP = {
 const ROLE_MAP = { '系统': 0, '用户': 1, 'AI': 2 };
 const LOGIC_MAP = { '与任意': 0, '非所有': 1, '非任意': 2, '与所有': 3 };
 
-function flattenEntries(list, out = []) {
-  if (!Array.isArray(list)) return out;
-  for (const item of list) {
-    if (!item || typeof item !== 'object') continue;
-    if ('文件夹' in item && Array.isArray(item['条目'])) {
-      flattenEntries(item['条目'], out);
+function isPlainObject(v) {
+  return v != null && typeof v === 'object' && !Array.isArray(v);
+}
+
+function expectArray(val, label) {
+  if (val == null) return [];
+  if (!Array.isArray(val)) throw new Error(`字段「${label}」必须是列表`);
+  return val;
+}
+
+function expectObject(val, label) {
+  if (val == null) return {};
+  if (!isPlainObject(val)) throw new Error(`字段「${label}」必须是映射`);
+  return val;
+}
+
+function flattenEntries(list, out = [], label = '条目') {
+  for (const [i, item] of expectArray(list, label).entries()) {
+    if (!isPlainObject(item)) {
+      throw new Error(`字段「${label}[${i}]」格式无效：每条世界书必须是映射`);
+    }
+    if ('文件夹' in item) {
+      flattenEntries(item['条目'], out, `世界书文件夹「${item['文件夹']}」.条目`);
     } else {
       out.push(item);
     }
@@ -181,22 +198,27 @@ function flattenEntries(list, out = []) {
 
 function buildWorldbookEntry(item, idx, baseDir) {
   const name = String(item['名称'] ?? '');
+  const entryLabel = `世界书条目「${name || `#${idx + 1}`}」`;
   const enabled = item['启用'] !== false;
-  const strategy = item['激活策略'] || {};
+  const strategy = expectObject(item['激活策略'], `${entryLabel}.激活策略`);
   const stratType = strategy['类型'] || '蓝灯';
   const isConstant = stratType === '蓝灯';
   const isVectorized = stratType === '向量化';
-  const keys = Array.isArray(strategy['关键字']) ? strategy['关键字'].map(String).filter(Boolean) : [];
+  const keys = expectArray(strategy['关键字'], `${entryLabel}.激活策略.关键字`).map(String).filter(Boolean);
 
   if (!isConstant && !isVectorized && keys.length === 0) {
     throw new Error(`世界书绿灯条目「${name}」（第 ${idx + 1} 条）缺少关键字，已中止打包`);
   }
 
-  const sec = strategy['次要关键字'] || null;
-  const secKeys = sec && Array.isArray(sec['关键字']) ? sec['关键字'].map(String).filter(Boolean) : [];
+  const sec = strategy['次要关键字'] != null
+    ? expectObject(strategy['次要关键字'], `${entryLabel}.激活策略.次要关键字`)
+    : null;
+  const secKeys = sec
+    ? expectArray(sec['关键字'], `${entryLabel}.激活策略.次要关键字.关键字`).map(String).filter(Boolean)
+    : [];
   const selectiveLogic = sec && sec['逻辑'] in LOGIC_MAP ? LOGIC_MAP[sec['逻辑']] : 0;
 
-  const posCfg = item['插入位置'] || {};
+  const posCfg = expectObject(item['插入位置'], `${entryLabel}.插入位置`);
   const posType = posCfg['类型'] || '角色定义之前';
   const posInfo = POS_MAP[posType];
   if (!posInfo) throw new Error(`世界书条目「${name}」的插入位置类型无效：${posType}`);
@@ -206,14 +228,17 @@ function buildWorldbookEntry(item, idx, baseDir) {
   const order = posCfg['顺序'] ?? 100;
 
   const probability = item['激活概率'] ?? 100;
-  const rec = item['递归'] || {};
-  const eff = item['特殊效果'] || {};
+  const rec = expectObject(item['递归'], `${entryLabel}.递归`);
+  const eff = expectObject(item['特殊效果'], `${entryLabel}.特殊效果`);
   const delayRec = rec['延迟递归'] != null ? rec['延迟递归'] : false;
 
   const groupCfg = item['群组'];
+  if (groupCfg != null && typeof groupCfg !== 'string' && !isPlainObject(groupCfg)) {
+    throw new Error(`字段「${entryLabel}.群组」必须是文本或映射`);
+  }
   const groupName = typeof groupCfg === 'string' ? groupCfg : (groupCfg?.['名称'] || '');
-  const groupOverride = typeof groupCfg === 'object' ? !!groupCfg['覆盖'] : false;
-  const groupWeight = typeof groupCfg === 'object' ? (groupCfg['权重'] ?? 100) : 100;
+  const groupOverride = isPlainObject(groupCfg) ? !!groupCfg['覆盖'] : false;
+  const groupWeight = isPlainObject(groupCfg) ? (groupCfg['权重'] ?? 100) : 100;
 
   const content = readTextRef(baseDir, item, `世界书条目「${name}」`);
 
@@ -265,9 +290,13 @@ function buildWorldbookEntry(item, idx, baseDir) {
   };
 }
 
-function buildRegexScript(item, baseDir) {
+function buildRegexScript(item, baseDir, idx = 0) {
+  if (!isPlainObject(item)) {
+    throw new Error(`字段「扩展字段.正则[${idx}]」必须是映射`);
+  }
   const name = String(item['正则名称'] ?? '');
-  const src = item['来源'] || {};
+  const regexLabel = `正则「${name || `#${idx + 1}`}」`;
+  const src = expectObject(item['来源'], `${regexLabel}.来源`);
   const placement = [];
   if (src['用户输入']) placement.push(1);
   if (src['AI输出']) placement.push(2);
@@ -275,8 +304,9 @@ function buildRegexScript(item, baseDir) {
   if (src['世界信息']) placement.push(5);
   if (src['推理']) placement.push(6);
 
-  const scope = item['作用于'] || {};
+  const scope = expectObject(item['作用于'], `${regexLabel}.作用于`);
   const replaceString = readTextRef(baseDir, item, `正则「${name}」`);
+  const trimStrings = expectArray(item['修剪掉'], `${regexLabel}.修剪掉`).map(String);
 
   return {
     id: item['id'] ? String(item['id']) : crypto.randomUUID(),
@@ -285,7 +315,7 @@ function buildRegexScript(item, baseDir) {
     runOnEdit: !!item['在编辑时运行'],
     findRegex: String(item['查找表达式'] ?? ''),
     replaceString,
-    trimStrings: Array.isArray(item['修剪掉']) ? item['修剪掉'].map(String) : [],
+    trimStrings,
     placement,
     substituteRegex: Number(item['替换宏'] ?? 0),
     minDepth: item['最小深度'] ?? null,
@@ -295,13 +325,21 @@ function buildRegexScript(item, baseDir) {
   };
 }
 
-function buildHelperScript(item, baseDir) {
+function buildHelperScript(item, baseDir, idx = 0) {
+  if (!isPlainObject(item)) {
+    throw new Error(`字段「扩展字段.酒馆助手.脚本库[${idx}]」必须是映射`);
+  }
   const name = String(item['名称'] ?? '');
+  const scriptLabel = `酒馆助手脚本「${name || `#${idx + 1}`}」`;
   const content = readTextRef(baseDir, item, `酒馆助手脚本「${name}」`);
-  const btnCfg = item['按钮'] || {};
-  const buttons = Array.isArray(btnCfg['按钮列表'])
-    ? btnCfg['按钮列表'].map(b => ({ name: String(b['名称'] ?? ''), visible: b['可见'] !== false }))
-    : [];
+  const btnCfg = expectObject(item['按钮'], `${scriptLabel}.按钮`);
+  const buttons = expectArray(btnCfg['按钮列表'], `${scriptLabel}.按钮.按钮列表`).map((b, bi) => {
+    if (!isPlainObject(b)) {
+      throw new Error(`字段「${scriptLabel}.按钮.按钮列表[${bi}]」必须是映射`);
+    }
+    return { name: String(b['名称'] ?? ''), visible: b['可见'] !== false };
+  });
+  const data = expectObject(item['数据'], `${scriptLabel}.数据`);
 
   return {
     name,
@@ -314,16 +352,22 @@ function buildHelperScript(item, baseDir) {
       enabled: btnCfg['启用'] !== false,
       buttons,
     },
-    data: {},
+    data,
   };
 }
 
 function buildCard(manifest, baseDir, cardName) {
+  if (!isPlainObject(manifest)) {
+    throw new Error('index.yaml 的顶层必须是映射');
+  }
+
   // 开场白
-  const rawGreetings = Array.isArray(manifest['第一条消息']) ? manifest['第一条消息'] : [];
+  const rawGreetings = expectArray(manifest['第一条消息'], '第一条消息');
   const greetings = rawGreetings.map((g, i) => readTextRef(baseDir, g, `第一条消息[${i}]`));
   const firstMes = greetings[0] || '';
   const alternateGreetings = greetings.slice(1);
+  const groupOnlyGreetings = expectArray(manifest['群聊开场白'], '群聊开场白')
+    .map((g, i) => readTextRef(baseDir, g, `群聊开场白[${i}]`));
 
   // 角色核心字段（角色描述支持直接字符串，也支持 { 文件: ... }）
   const description = readTextRef(baseDir, manifest['角色描述'], '角色描述');
@@ -335,7 +379,7 @@ function buildCard(manifest, baseDir, cardName) {
   const creator = String(manifest['作者'] ?? '');
   const version = String(manifest['版本'] ?? '');
   const creatorNotes = String(manifest['备注'] ?? '');
-  const tags = Array.isArray(manifest['标签']) ? manifest['标签'].map(String) : [];
+  const tags = expectArray(manifest['标签'], '标签').map(String);
 
   // 世界书
   const flatEntries = flattenEntries(manifest['条目']);
@@ -346,30 +390,33 @@ function buildCard(manifest, baseDir, cardName) {
   else bookName = String(bookName);
 
   // 扩展字段：正则 + 酒馆助手
-  const extCfg = manifest['扩展字段'] || {};
-  const regexScripts = Array.isArray(extCfg['正则'])
-    ? extCfg['正则'].map(r => buildRegexScript(r, baseDir))
-    : [];
-  const helperCfg = extCfg['酒馆助手'] || {};
-  const helperScripts = Array.isArray(helperCfg['脚本库'])
-    ? helperCfg['脚本库'].map(s => buildHelperScript(s, baseDir))
-    : [];
+  const extCfg = expectObject(manifest['扩展字段'], '扩展字段');
+  const regexScripts = expectArray(extCfg['正则'], '扩展字段.正则')
+    .map((r, i) => buildRegexScript(r, baseDir, i));
+  const helperCfg = expectObject(extCfg['酒馆助手'], '扩展字段.酒馆助手');
+  const helperScripts = expectArray(helperCfg['脚本库'], '扩展字段.酒馆助手.脚本库')
+    .map((s, i) => buildHelperScript(s, baseDir, i));
+  const helperVars = expectObject(helperCfg['变量'], '扩展字段.酒馆助手.变量');
+
+  const depthPromptCfg = manifest['角色备注'] != null
+    ? expectObject(manifest['角色备注'], '角色备注')
+    : null;
 
   const extensions = {
     talkativeness: '0.5',
     fav: false,
     world: bookName,
-    depth_prompt: manifest['角色备注'] && typeof manifest['角色备注'] === 'object'
+    depth_prompt: depthPromptCfg
       ? {
-          prompt: readTextRef(baseDir, manifest['角色备注'], '角色备注'),
-          depth: manifest['角色备注']['深度'] ?? 4,
-          role: manifest['角色备注']['角色'] || 'system',
+          prompt: readTextRef(baseDir, depthPromptCfg, '角色备注'),
+          depth: depthPromptCfg['深度'] ?? 4,
+          role: depthPromptCfg['角色'] || 'system',
         }
       : { prompt: '', depth: 4, role: 'system' },
   };
   if (regexScripts.length > 0) extensions.regex_scripts = regexScripts;
-  if (helperScripts.length > 0) {
-    extensions.tavern_helper = { scripts: helperScripts, variables: {} };
+  if (helperScripts.length > 0 || Object.keys(helperVars).length > 0) {
+    extensions.tavern_helper = { scripts: helperScripts, variables: helperVars };
   }
 
   const data = {
@@ -387,7 +434,7 @@ function buildCard(manifest, baseDir, cardName) {
     character_version: version,
     alternate_greetings: alternateGreetings,
     extensions,
-    group_only_greetings: [],
+    group_only_greetings: groupOnlyGreetings,
   };
 
   if (entries.length > 0 || bookName) {

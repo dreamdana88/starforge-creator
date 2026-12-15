@@ -75,6 +75,15 @@ greetings.forEach((g, i) => {
   Y.push(`  - 文件: 第一条消息/${i}`);
 });
 Y.push('');
+const groupGreetings = d.group_only_greetings || [];
+if (groupGreetings.length) {
+  Y.push('群聊开场白:');
+  groupGreetings.forEach((g, i) => {
+    write(`群聊开场白/${i}.txt`, g);
+    Y.push(`  - 文件: 群聊开场白/${i}`);
+  });
+  Y.push('');
+}
 
 // 角色描述与可选扩展设定字段
 Y.push(`角色描述: ${q(d.description)}`);
@@ -157,7 +166,9 @@ const ext = d.extensions || {};
 const regex = ext.regex_scripts || [];
 const helper = ext.tavern_helper || {};
 const scripts = helper.scripts || [];
-if (regex.length || scripts.length) Y.push('扩展字段:');
+const helperVars = helper.variables && typeof helper.variables === 'object' && !Array.isArray(helper.variables) ? helper.variables : {};
+const hasHelperVars = Object.keys(helperVars).length > 0;
+if (regex.length || scripts.length || hasHelperVars) Y.push('扩展字段:');
 if (regex.length) {
   Y.push('  正则:');
   regex.forEach((r, i) => {
@@ -191,30 +202,38 @@ if (regex.length) {
     Y.push('');
   });
 }
-if (scripts.length) {
+if (scripts.length || hasHelperVars) {
   Y.push('  酒馆助手:');
-  Y.push('    脚本库:');
-  scripts.forEach(s => {
-    if (s.type && s.type !== 'script') { console.warn(`⚠ 脚本文件夹「${s.name}」未拆出，请手动补`); return; }
-    Y.push(`      - 名称: ${q(s.name)}`);
-    Y.push(`        id: ${q(s.id)}`);
-    Y.push(`        启用: ${!!s.enabled}`);
-    Y.push('        类型: 脚本');
-    Y.push(`        内容: ${q(s.content)}`);
-    if (s.info) Y.push(`        介绍: ${q(s.info)}`);
-    if (s.button) {
-      Y.push('        按钮:');
-      Y.push(`          启用: ${s.button.enabled !== false}`);
-      if (s.button.buttons?.length) {
-        Y.push('          按钮列表:');
-        for (const button of s.button.buttons) {
-          Y.push(`            - 名称: ${q(button.name)}`);
-          Y.push(`              可见: ${button.visible !== false}`);
+  if (hasHelperVars) Y.push(`    变量: ${JSON.stringify(helperVars)}`);
+  if (scripts.length) {
+    Y.push('    脚本库:');
+    scripts.forEach(s => {
+      if (s.type && s.type !== 'script') { console.warn(`⚠ 脚本文件夹「${s.name}」未拆出，请手动补`); return; }
+      Y.push(`      - 名称: ${q(s.name)}`);
+      Y.push(`        id: ${q(s.id)}`);
+      Y.push(`        启用: ${!!s.enabled}`);
+      Y.push('        类型: 脚本');
+      Y.push(`        内容: ${q(s.content)}`);
+      if (s.info) Y.push(`        介绍: ${q(s.info)}`);
+      if (s.button) {
+        Y.push('        按钮:');
+        Y.push(`          启用: ${s.button.enabled !== false}`);
+        if (s.button.buttons?.length) {
+          Y.push('          按钮列表:');
+          for (const button of s.button.buttons) {
+            Y.push(`            - 名称: ${q(button.name)}`);
+            Y.push(`              可见: ${button.visible !== false}`);
+          }
         }
       }
-    }
+      if (s.data && typeof s.data === 'object' && !Array.isArray(s.data) && Object.keys(s.data).length > 0) {
+        Y.push(`        数据: ${JSON.stringify(s.data)}`);
+      }
+      Y.push('');
+    });
+  } else {
     Y.push('');
-  });
+  }
 }
 const extra = Object.keys(ext).filter(k => !['regex_scripts', 'tavern_helper', 'world', 'talkativeness', 'fav', 'depth_prompt'].includes(k));
 if (extra.length) console.warn(`⚠ 扩展字段里还有 ${extra.join('、')}，未拆出`);
